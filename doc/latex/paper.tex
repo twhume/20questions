@@ -117,9 +117,9 @@ We investigated this claim empirically by having two LLMs play 20
 Questions and inspecting the answerer (Gemma 3 27B and 12B) both
 behaviorally and mechanistically. Consistent with Shanahan et al., we
 find strong behavioral evidence that the models do not commit to an
-initial choice (after 15 turns, 62\% of ongoing 27B games 69\% of 61 12B
-games accepted two or more animals), and internal-state readouts via the
-Jacobian lens that are consistent with a narrowing set of candidate
+initial choice (after 15 turns, 62\% of ongoing 27B games and 69\% of 61
+12B games accepted two or more animals), and internal-state readouts via
+the Jacobian lens that are consistent with a narrowing set of candidate
 answers - though less distinctly on the 12B model, where our check of
 the lens did not pass. The readouts are observational: we did not
 intervene on the model's internal state.
@@ -194,7 +194,7 @@ al.~(2026), which maps a model's internal state at a given layer to
 scores over the words in its vocabulary, and which its authors use to
 identify a band of layers (declared a ``workspace'') holding concepts
 the model can put into words. Its authors also intervene with it,
-injecting J-Lens vectors to shift a model's answer. They report these
+injecting J-lens vectors to shift a model's answer. They report these
 interventions on Claude models; we use the lens only to read, on Gemma
 models, and make no intervention.
 
@@ -314,8 +314,8 @@ on the 12B.
   \emph{rise} is its place before the first question divided by its
   place now, with 1 meaning no change (see
   \hyperref[appendix-b]{Appendix B} for an example). A group's
-  \emph{typical rise} is the geometric mean of its animals' rises taken
-  in logs, first within each game and then across games.
+  \emph{typical rise} is the geometric mean of its animals' rises, first
+  within each game and then across games.
 \item
   \textbf{``Fits'' and ``ruled out''.} These used the answerer's own
   facts. We named each of the 114 animals at the start of a fresh game
