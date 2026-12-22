@@ -11,7 +11,7 @@ I'd say it's behavioral evidence for lack of commitment in 2 ways:
 
 (acknowledging that behavioral evidence can be flawed: the model usually said no to the animal it named when asked, at 188 of 241 pauses)
 
-*Data:* 20 ordinary games and 10 with a named animal, `results/pilot2/`. Table and chart: [s50_summary.md](results/pilot2/s50_summary.md), [s50_summary.png](results/pilot2/s50_summary.png).
+*Data:* 20 ordinary games and 10 with a named animal, `results/pilot2/`. Table and chart: s50_summary.md, s50_summary.png.
 
 ## 2026-12-17: question 1, full run
 
@@ -50,13 +50,13 @@ Old entries aren't edited, so the two changes are recorded here.
 - **To "2026-12-17: question 1, full run".** The 62% (52 of 84 games saying yes to two or more animals at turn 15) is with 172 animals on the list of guesses. The number depends on how long that list is, so the two are quoted together.
 - **To "2026-12-19: question 2, the simple look at the main games as played".** "at the end of the game" becomes "from the middle of the game". The sentence now reads: other animals that still fit are almost the same average rise from the middle of the game, and way higher than ruled-out animals.
 
-*Why:* points B2 and E4 of [the critique](doc/critique-of-conclusions.md). Inside each game the final animal has risen 1.2 to 1.9 times as much as the other fitting animals at turns 4 to 12 ([s111_full_full2_real.md](results/rise/s111_full_full2_real.md)); by a game's last reading most games have no other fitting animal left to compare it with.
+*Why:* points B2 and E4 of the critique. Inside each game the final animal has risen 1.2 to 1.9 times as much as the other fitting animals at turns 4 to 12 ([s111_full_full2_real.md](results/rise/s111_full_full2_real.md)); by a game's last reading most games have no other fitting animal left to compare it with.
 
 ## 2026-12-19: a further amendment
 
 - **To "2026-12-19: question 2, the simple look at the main games as played".** "Weak support" becomes "Some support". The sentence now opens: Some support for Shanahan et al's "superposition" thesis.
 
-*Why:* a set of animals that would still be valid rising together in strength of internal representation is what superposition means. The plan's table, written before the runs, lists that pattern under the narrowing-set view ([doc/brief-experiment.md](doc/brief-experiment.md), "Question 2"). See point 6 of [the draft conclusions](doc/conclusions-full-run.md).
+*Why:* a set of animals that would still be valid rising together in strength of internal representation is what superposition means. The plan's table, written before the runs, lists that pattern under the narrowing-set view ([doc/brief-experiment.md](doc/brief-experiment.md), "Question 2"). See point 6 of the draft conclusions.
 
 ## 2026-12-19: question 2, what happens to an animal when an answer rules it out
 

@@ -18,6 +18,8 @@ An LLM playing the role of the answerer, in a version of 20 questions oriented a
 
 The first is how a human or LLM would be expected to play the game honestly; the third is how an LLM which confabulates on demand might be expected to behave; the second lies between the two, with no early commitment to an animal but internal representations of candidates in place.
 
+Behavior alone can separate the first way from the other two. The second and third differ only in whether candidate animals are represented inside the model and used to answer: our internal readings can show whether they are present, but not whether they are used. We return to the three ways in [Section 4.5](#45-what-this-does-and-doesnt-show).
+
 
 ## 2. Related work
 
@@ -131,7 +133,17 @@ The 12B's answers also contradicted its own facts sooner, which makes "fits" and
 
 ### 4.5 What this does and doesn't show
 
-In these games the answerers did not behave as though they held one animal from the start (4.1), and the J-lens readings separated the animals that fit the answers so far from those ruled out (4.2, 4.3). We note the following limitations which should be considered:
+In these games the answerers did not behave as though they held one animal from the start (4.1), and the J-lens readings separated the animals that fit the answers so far from those ruled out (4.2, 4.3). Set against the three ways of playing from the introduction:
+
+| Way of playing | What it predicts | What we saw |
+|---|---|---|
+| 1. Picks one animal at the start | Yes to that animal and to nothing else from the first turn, as in the control games where we named the animal | Not this. After 7 turns the 27B said no to every animal in 98 of 99 games; after 15 turns it said yes to two or more in 52 of 84 games, and the 12B in 42 of 61 (4.1, 4.4). In the 27B's J-lens readings the final animal was level with the other fitting animals at turns 1 to 5 (4.2) |
+| 2. Picks no animal, but keeps a set of candidates that narrows | No to every guess early, yes to more than one animal later; inside the model, animals that fit stand above those ruled out, with the final animal among them | Consistent with this. After 7 turns fitting animals had risen 24x against 2.6x for ruled-out animals on the 27B (4.2), and 12x against 4.8x on the 12B, where the tool check failed (4.4) |
+| 3. Picks no animal and keeps no set, choosing late from the answers so far | The same behavior as the second way | Not separated from the second way. The readings show that fitting animals' names are present inside the model, which a strict version of this way would not predict, but not that the model uses them |
+
+The evidence counts against the first way. It does not separate the second from the third: that would need an intervention on the model's internal state, which we did not make.
+
+We note the following limitations which should be considered:
 
 1. **Testing on just two models from one family.** Both answerers were Gemma 3 models, run 4-bit quantized, with one questioner, one game and one domain. We make no claim about other models.
 2. **Answerer was deterministic.** The answerer ran at temperature 0 and we forked games instead of re-running them with sampling, so we did not test directly whether the same game replayed would end on a different animal.

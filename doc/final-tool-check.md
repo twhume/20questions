@@ -43,7 +43,7 @@ Both must hold, separately for turns 1 to 5 and turns 6 to 10:
 
 ## Two choices made after seeing the trial
 
-- **Layers 37 to 60.** We tried three choices on the used animals ([table](../results/jlens/s97_layers.md)). Overall, this one did about as well as layers 54 to 60 alone, and both beat layers 37 to 46. It was better in turns 1 to 5 but weaker at its worst turn. We chose it because it doesn't bet on one depth.
+- **Layers 37 to 60.** We tried three choices on the used animals (table). Overall, this one did about as well as layers 54 to 60 alone, and both beat layers 37 to 46. It was better in turns 1 to 5 but weaker at its worst turn. We chose it because it doesn't bet on one depth.
 - **70%, not 80%.** The earlier mark was 16 of 20. These layers got 85% in turns 1 to 5 of the trial, but 73 to 75% in turns 6 to 10. With a mark of 80%, a J-lens that works just as well on new animals would probably fail. Even at 70% it could miss by bad luck. Question 2 compares averages over many games, so it doesn't need the animal to come first every time. But this does lower the bar after seeing results, and the write-up has to say so.
 
 ## What a pass wouldn't show

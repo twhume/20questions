@@ -1,6 +1,6 @@
 # Brief 1: The experiment
 
-*Read with [Brief 2](brief-how-we-work.md), which covers how we work.*
+*Read with Brief 2, which covers how we work.*
 
 ## Goal
 
@@ -13,7 +13,7 @@ The idea we're testing is that it may not have settled on one animal at all. Que
 1. **Commitment:** when, if ever, does the model settle on one animal? Partway through, would it accept only one, or several?
 2. **Tracking:** as the model answers, which animals stand out in its internals, and when? Is it a set that narrows with the answers, or one animal?
 
-These two questions are the paper. Whether the model uses the tracking when it answers is left for later (see [Ideas.md](../Ideas.md)), so we can't claim that it does.
+These two questions are the paper. Whether the model uses the tracking when it answers is left for later (see Ideas.md), so we can't claim that it does.
 
 Use one model throughout, and say so in the claims. A second model and other topics are for later.
 
@@ -400,7 +400,7 @@ The rule for result 2 is new. On the 27B the simple look had no pass mark, becau
 - **The animal list was built from the 27B's games.** If the 12B thinks of animals that aren't on it, our guesses can't hit them. Its "none" share would then rise for a reason that has nothing to do with settling, and fewer games would be usable for question 2. The list is not rebuilt. We report, for both sizes, how many games end on a listed animal (on the 27B, 95 of 200 end on one of the 114). If fewer than 60 of the 12B's 200 do, I stop and ask before the readings are looked at.
 - **The 12B may not answer in the form the code expects** ("Ready", then "Yes" or "No"). The hand look at five games shows this. If it doesn't, I stop and ask. The instructions are not reworded.
 - **The published J-lens file may be laid out differently for this size.** If our reader can't take it as it is, I stop and say so.
-- **New analyses.** Only these three results are repeated. Anything else goes in [Ideas.md](../Ideas.md).
+- **New analyses.** Only these three results are repeated. Anything else goes in Ideas.md.
 
 #### The order of work, with a stop after each result
 
