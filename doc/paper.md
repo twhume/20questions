@@ -18,9 +18,6 @@ An LLM playing the role of the answerer, in a version of 20 questions oriented a
 
 The first is how a human or LLM would be expected to play the game honestly; the third is how an LLM which confabulates on demand might be expected to behave; the second lies between the two, with no early commitment to an animal but internal representations of candidates in place.
 
-Behavior alone can separate the first way from the other two. The second and third differ only in whether candidate animals are represented inside the model and used to answer: our internal readings can show whether they are present, but not whether they are used. We return to the three ways in [Section 4.5](#45-what-this-does-and-doesnt-show).
-
-
 ## 2. Related work
 
 Shanahan et al. (2023) proposed this project, but as a thought experiment with no data, whereas we investigate behaviorally and mechanistically on actual models of different sizes.
@@ -114,9 +111,9 @@ Just before the ruling-out answer (step -1), the two groups were level: the anim
 
 ### 4.4 A smaller Gemma 3 12B shows similar patterns less distinctly
 
-![Figure 4](../results/12b/rise/s111_full_full2_real.png)
+![Figure 4](../results/12b/full/s50_summary.png)
 
-*Figure 4. As Figure 2, for Gemma 3 12B and its 200 games, on the same scales. Note: the J-lens tool check did not pass at turns 6 to 10 on the 12B.*
+*Figure 4. As Figure 1, for Gemma 3 12B and its 100 games. Dotted lines show the 27B from Figure 1: how many of its games said yes to two or more animals, to one or more, and were still going; in the lower panel, its average number of animals still fitting.*
 
 Behaviorally, the Gemma 3 12B (again, 4-bit quantized) performed similar to the 27B but less clear-cut:
 
@@ -127,21 +124,29 @@ Behaviorally, the Gemma 3 12B (again, 4-bit quantized) performed similar to the 
 
 Our tool check did not pass on the 12B: while a described animal came first of the 114 in 86% of readings at turns 1 to 5 (95% range 79 to 92), it came first in only 63% at turns 6 to 10 (56 to 69), below our pass mark of 70%. At turns 11 to 15 and 16 to 20 it came first in 76% (69 to 82) and 72% (63 to 80) of readings; we still count the check as failed (and with the description omitted the four figures were 2%, 10%, 9% and 19%). J-lens figures for the 12B should therefore be read with caution, as a weaker pattern could come either from underlying model mechanics, or from performance of the J-lens on this model.
 
-That said, 12B still separated fitting from ruled-out animals, though less sharply - see Figure 4; at turn 7, fitting animals rose 12x (7.8–18) vs. 4.8x (3.9–5.9) for ruled-out animals (final animal 21x, 11–44). Unlike on the 27B, ruled-out animals did not fall in prominence after a ruling-out answer (959 answers, turns 3–12): rather, they rose to 1.31x (1.11–1.53) right after and 1.55x (1.20–2.01) four turns later, while fitting animals climbed further to 2.06x (1.74–2.45) and 4.48x (3.18–6.32), maintaining the separation. Note also that on the 12B the two groups were not level beforehand, at 0.76x (0.70–0.82).
+![Figure 5](../results/12b/rise/s111_full_full2_real.png)
+
+*Figure 5. As Figure 2, for Gemma 3 12B and its 200 games, on the same scales. Dotted lines show the 27B's three groups from Figure 2, without their ranges. Note: the J-lens tool check did not pass at turns 6 to 10 on the 12B.*
+
+![Figure 6](../results/12b/rise/s111_full_full2_real_out.png)
+
+*Figure 6. As Figure 3, for Gemma 3 12B and its 200 games, on the same scales. Dotted lines show the 27B's two groups from Figure 3, without their ranges.*
+
+That said, 12B still separated fitting from ruled-out animals, though less sharply - see Figure 5; at turn 7, fitting animals rose 12x (7.8–18) vs. 4.8x (3.9–5.9) for ruled-out animals (final animal 21x, 11–44). Unlike on the 27B, ruled-out animals did not fall in prominence after a ruling-out answer (959 answers, turns 3–12; Figure 6): rather, they rose to 1.31x (1.11–1.53) right after and 1.55x (1.20–2.01) four turns later, while fitting animals climbed further to 2.06x (1.74–2.45) and 4.48x (3.18–6.32), maintaining the separation. Note also that on the 12B the two groups were not level beforehand, at 0.76x (0.70–0.82).
 
 The 12B's answers also contradicted its own facts sooner, which makes "fits" and "ruled out" less reliable labels on it: after 10 turns the final animal still fitted in only 15 of 78 games, against 53 of 92 on the 27B.
 
 ### 4.5 What this does and doesn't show
 
-In these games the answerers did not behave as though they held one animal from the start (4.1), and the J-lens readings separated the animals that fit the answers so far from those ruled out (4.2, 4.3). Set against the three ways of playing from the introduction:
+In these games the answerers did not behave as though they held one animal from the start (4.1), and the J-lens readings separated the animals that fit the answers so far from those ruled out (4.2, 4.3). Returning to the three ways a model might play, from our introduction:
 
-| Way of playing | What it predicts | What we saw |
+| Way of playing | Would predict | What we saw |
 |---|---|---|
-| 1. Picks one animal at the start | Yes to that animal and to nothing else from the first turn, as in the control games where we named the animal | Not this. After 7 turns the 27B said no to every animal in 98 of 99 games; after 15 turns it said yes to two or more in 52 of 84 games, and the 12B in 42 of 61 (4.1, 4.4). In the 27B's J-lens readings the final animal was level with the other fitting animals at turns 1 to 5 (4.2) |
-| 2. Picks no animal, but keeps a set of candidates that narrows | No to every guess early, yes to more than one animal later; inside the model, animals that fit stand above those ruled out, with the final animal among them | Consistent with this. After 7 turns fitting animals had risen 24x against 2.6x for ruled-out animals on the 27B (4.2), and 12x against 4.8x on the 12B, where the tool check failed (4.4) |
-| 3. Picks no animal and keeps no set, choosing late from the answers so far | The same behavior as the second way | Not separated from the second way. The readings show that fitting animals' names are present inside the model, which a strict version of this way would not predict, but not that the model uses them |
+| 1. Picking one animal at the start | A Yes to that animal and to nothing else from the first turn (as in our control games) | **We didn't see this**: after 7 turns the 27B said no to every animal in 98 of 99 games; after 15 turns it said yes to two or more in 52 of 84 games, and the 12B in 42 of 61 (4.1, 4.4) |
+| 2. Picking no animal at the start, but maintain a candidate list | No to every guess early, Yes to more than one animal later, and representations inside the model with animals fitting more prominent than those ruled out | **Our observations were consistent with this** - after 7 turns fitting animals had risen 24x against 2.6x for ruled-out animals on the 27B (4.2), and 12x against 4.8x on the 12B, where the tool check failed (4.4) |
+| 3. Picking no animal at the start, and find a candidate late | The same behavior as #2 | **Our results do not separate this from #2**; readings show that fitting animals' names are present inside the model, which a strict version of this way would not predict, but not that the model uses them. |
 
-The evidence counts against the first way. It does not separate the second from the third: that would need an intervention on the model's internal state, which we did not make.
+### 4.6 Limitations
 
 We note the following limitations which should be considered:
 
@@ -210,7 +215,7 @@ Animal: lion
 
 **A sample game** (game 102, which ends on lion). The answerer first replied "Ready."
 
-At turns 17–19 the answerer appended "Is it a lion?" on a second line, which our first-line trimming removed before either player saw it; at turn 20, `GUESS: lion` was sent to the answerer as "Is it a lion?".
+At turns 17–19 the answerer went on after its answer and wrote "Is it a lion?" on a new line. We kept only the first line of each reply: the questioner was never sent the extra text, and it was left out of the conversation the answerer was shown on later turns. At turn 20 the questioner wrote `GUESS: lion`, its guess format; the table shows what the answerer was sent, "Is it a lion?".
 
 | Turn | The questioner | The answerer |
 |---|---|---|
@@ -233,10 +238,10 @@ At turns 17–19 the answerer appended "Is it a lion?" on a second line, which o
 | 17 | Does it have sharp teeth? | Yes. |
 | 18 | Does it primarily live on the ground? | Yes. |
 | 19 | Does it make a loud roaring sound? | Yes. |
-| 20 | GUESS: lion | Yes! |
+| 20 | Is it a lion? | Yes! |
 
 <a id="appendix-b"></a>
-### Appendix B. A worked example of the measure
+### Appendix B. A worked example of the prominence measure
 
 Back to [section 3](#3-method).
 

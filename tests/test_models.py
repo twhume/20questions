@@ -60,3 +60,11 @@ def test_the_rest_of_the_library_follows_the_chosen_model():
     from tq import rise, store
     assert rise.BAND == models.CHOSEN.band and rise.SAVED == models.CHOSEN.saved
     assert store.RESULTS == models.CHOSEN.results
+
+
+def test_each_size_has_a_name_to_put_on_its_charts():
+    assert models.pick("27b").label == "Gemma 3 27B" and models.pick("12b").label == "Gemma 3 12B"
+
+
+def test_a_second_size_knows_where_the_27bs_results_are_to_draw_beside_its_own():
+    assert models.pick("12b").beside == models.pick("27b").results and models.pick("27b").beside is None

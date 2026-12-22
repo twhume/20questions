@@ -6,3 +6,7 @@ hf_cache/
 __pycache__/
 .DS_Store
 !results/jlens/s95_*.npz
+doc/latex/*.aux
+doc/latex/*.log
+doc/latex/*.out
+doc/latex/paper_for_pandoc.md

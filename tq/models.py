@@ -34,6 +34,7 @@ def pick(name):
     stem, cache = f"gemma-3-{name}-it", ROOT / "hf_cache"
     return SimpleNamespace(
         name=name, layers=n, answerer=answerer, j_sha256=sha,
+        label=f"Gemma 3 {name.upper()}",  # the name on its charts
         j_lens=(*J_REPO, f"{stem}/jlens/Salesforce-wikitext/{stem}_jacobian_lens.pt"),
         band=range(start, round(.92 * n)),  # the J-lens authors' workspace band, 38% to 92% of depth
         saved=range(start, last),
@@ -41,6 +42,7 @@ def pick(name):
         check=dict(main=range(check, last), middle=range(check, scaled(54)), later=range(scaled(54), last),
                    old=range(check, scaled(47))),  # the tool check's score, and three bands shown beside it
         results=ROOT / "results" if name == "27b" else ROOT / "results" / name,
+        beside=None if name == "27b" else ROOT / "results",  # the 27B's results, drawn dotted on a second size's charts
         map_files=((cache / "jlens_20_46.safetensors", cache / "jlens_rest.safetensors") if name == "27b"
                    else (cache / f"jlens_{name}.safetensors",)))
 

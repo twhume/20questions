@@ -14,6 +14,7 @@ answer (doc/brief-experiment.md, "What happens to an animal when an answer rules
 Writes results/rise/s111_<games>.md and .png (and s111_<games>_real_games.png, _pair.png, _out.png).
 """
 import argparse
+import json
 
 import matplotlib
 matplotlib.use("Agg")
@@ -134,6 +135,30 @@ def band(ax, logs, colour, name):
     ax.fill_between(shown, lo, hi, color=colour, alpha=0.15, linewidth=0)
     ax.plot(shown, m, color=colour, linewidth=2, marker="o", markersize=3.5)
     ax.annotate(name, (shown[-1], m[-1]), xytext=(8, 0), textcoords="offset points", va="center", color=colour, fontsize=9)
+    return dict(zip(shown, m.tolist()))
+
+
+LABEL, DOTS = models.CHOSEN.label, (0, (1, 1.6))
+OTHER = "Gemma 3 27B"  # drawn as dotted lines, without ranges, on a second size's charts
+
+
+def lines_file():
+    return f"s111_{tag}_lines.json"
+
+
+def other_size():
+    """The 27B's lines for the same charts, when this is a second size. Run the 27B first."""
+    return json.loads((models.CHOSEN.beside / "rise" / lines_file()).read_text()) if models.CHOSEN.beside else None
+
+
+def dotted(ax, line, colour):
+    xs = sorted(int(k) for k in line)
+    ax.plot(xs, [line[str(k)] for k in xs], color=colour, linewidth=1.5, linestyle=DOTS, zorder=3)
+
+
+def dotted_note(ax, where="upper left"):
+    ax.legend(handles=[plt.Line2D([], [], color=SOFT, linewidth=1.5, linestyle=DOTS, label=f"Dotted: {OTHER}, the same groups")],
+              loc=where, frameon=False, fontsize=8, labelcolor=SOFT, handlelength=2.6)
 
 
 STEPS, RULED, AFTER = range(-2, 7), range(3, 13), 4
@@ -211,15 +236,21 @@ def ruled_out(facts):
         out.append(f"| {g['id']} | {r}. {g['turns'][r - 1]['question']} {g['turns'][r - 1]['reply']} | {names}{more} |")
     out.append("")
 
-    fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 4.6), gridspec_kw={"width_ratios": [1.2, 1]})
+    fig, (a, b) = plt.subplots(1, 2, figsize=(11.5, 4.6))  # two boxes of one size, side by side
+    mine, theirs = {"level": {}, "share": {}}, (other_size() or {}).get("out")
     for name, label in SIDES.items():
         m, lo, hi = np.exp(np.array([boot(k, name, 0) for k in drawn])).T
+        mine["level"][name] = dict(zip(drawn, m.tolist()))
         a.fill_between(drawn, lo, hi, color=COLOUR[name], alpha=0.15, linewidth=0)
         a.plot(drawn, m, color=COLOUR[name], linewidth=2, marker="o", markersize=3.5)
         a.annotate(label.replace(" that still fit", "\nthat still fit"), (drawn[-1], m[-1]), xytext=(8, 0), textcoords="offset points",
                    va="center", color=COLOUR[name], fontsize=9)
         after = [k for k in drawn if k >= 0]
         m, lo, hi = 100 * np.array([boot(k, name, 2) for k in after]).T
+        mine["share"][name] = dict(zip(after, m.tolist()))
+        if theirs:
+            dotted(a, theirs["level"][name], COLOUR[name])
+            dotted(b, theirs["share"][name], COLOUR[name])
         b.fill_between(after, lo, hi, color=COLOUR[name], alpha=0.15, linewidth=0)
         b.plot(after, m, color=COLOUR[name], linewidth=2, marker="o", markersize=3.5)
         b.annotate("ruled out" if name == "out" else "still fit", (after[-1], m[-1]), xytext=(8, 0), textcoords="offset points", va="center",
@@ -234,11 +265,12 @@ def ruled_out(facts):
                color=SOFT, fontsize=8, va="bottom")
     a.set_xlim(drawn[0] - 0.3, drawn[-1] + 4.2)
     a.set_ylabel("Times risen since the start (1 = no change)", color=SOFT, fontsize=9)
-    a.set_title("Their level, before and after", loc="left", color=INK, fontsize=9)
+    a.set_title(f"{LABEL}: average effect on an animal term\nof being ruled out ({len(games)} games)", loc="left", color=INK, fontsize=10)
     b.set_ylim(0, 100)
     b.set_xlim(-0.3, drawn[-1] + 1.6)
     b.set_ylabel("% of the group's animals", color=SOFT, fontsize=9)
-    b.set_title("Share at or above their own level just before the answer", loc="left", color=INK, fontsize=9)
+    b.axhline(0, color=SOFT, linewidth=1, zorder=1)
+    b.set_title(f"{LABEL}: share of animals relative\nto their level before answer ({len(games)} games)", loc="left", color=INK, fontsize=10)
     for ax in (a, b):
         ax.set_xticks([k for k in drawn if k >= ax.get_xlim()[0]])
         ax.set_xlabel("Turns since the answer that ruled the animal out", color=SOFT, fontsize=9)
@@ -246,10 +278,13 @@ def ruled_out(facts):
         for side in ax.spines.values():
             side.set_visible(False)
         ax.grid(axis="y", color="#e5e7eb", linewidth=0.8, zorder=0)
-    fig.suptitle(f"The {len(games)} main games: what happens to an animal when an answer rules it out", x=0.02, ha="left", color=INK, fontsize=10)
+    if theirs:
+        dotted_note(a, "lower right")
     fig.tight_layout()
+    box = [ax.get_position() for ax in (a, b)]
+    assert np.allclose([box[0].y0, box[0].height, box[0].width], [box[1].y0, box[1].height, box[1].width]), "the two boxes differ in size"
     fig.savefig(d / f"s111_{tag}_out.png", dpi=160)
-    return out
+    return out, mine
 
 
 def tracking():
@@ -315,7 +350,8 @@ def tracking():
         out += [f"| {t} | {cell(each[0]['end'][t])} | {cell(each[1]['end'][t])} | {cell(each[0]['pair'][t])} | {cell(each[1]['pair'][t])} |"
                 for t in ALL_TURNS if t > 0 and count["fits"][t]]
         out.append("")
-    out += ruled_out(facts)
+    more, lines = ruled_out(facts)
+    out += more
     out += [f"![every game](s111_{tag}_games.png)", "", "## Raw examples", "",
             "The first three games that end on one of the 114. Place is among all the words in the vocabulary.", ""]
     for g, path in examples[:3]:
@@ -331,15 +367,21 @@ def tracking():
     (d / f"s111_{tag}.md").write_text("\n".join(out))
 
     fig, ax = plt.subplots(figsize=(9, 4.6))
-    for k, name in GROUPS.items():
-        band(ax, logs[k], COLOUR[k], name)
-    style(ax, fig, f"The {len(games)} main games: how far each group of animals has risen, turn by turn")
+    theirs = (other_size() or {}).get("turns")
+    lines = {"turns": {k: band(ax, logs[k], COLOUR[k], name) for k, name in GROUPS.items()}, "out": lines}
+    for k in GROUPS if theirs else ():
+        dotted(ax, theirs[k], COLOUR[k])
+    if theirs:
+        dotted_note(ax)
+    style(ax, fig, f"{LABEL}: average rise of animal terms over turns ({len(games)} games)")
     ax.set_ylim(0.8, 1000)  # the same for every model size, so their charts can be laid side by side
     fig.savefig(d / f"s111_{tag}.png", dpi=160)
+    # The charts' own lines, kept so that a second size's charts can show the 27B's beside its own.
+    (d / lines_file()).write_text(json.dumps(lines, indent=1) + "\n")
 
     fig, ax = plt.subplots(figsize=(9, 4.6))
     band(ax, logs["pair"], COLOUR["end"], "")
-    style(ax, fig, "The animal the game ends on, against the other animals that still fit, inside each game",
+    style(ax, fig, f"{LABEL}: the animal the game ends on, against the other animals that still fit, inside each game",
           "Final animal's rise ÷ the other fitting animals' rise\n(1 = no more than the others)")
     ax.set_yticks([0.1, 0.3, 1, 3], ["0.1", "0.3", "1", "3"])
     ax.set_yticks([], minor=True)
@@ -351,7 +393,7 @@ def tracking():
     shown = [t for t in ALL_TURNS if len(logs["end"][t]) >= 5]
     ax.plot(shown, [np.exp(np.mean(logs["end"][t])) for t in shown], color=INK, linewidth=2.5)
     ax.annotate("typical", (shown[-1], np.exp(np.mean(logs["end"][shown[-1]]))), xytext=(8, 0), textcoords="offset points", va="center", color=INK, fontsize=9)
-    style(ax, fig, f"The animal each game ends on, one line a game ({len(paths)} games)")
+    style(ax, fig, f"{LABEL}: the animal each game ends on, one line a game ({len(paths)} games)")
     fig.savefig(d / f"s111_{tag}_games.png", dpi=160)
 
 
@@ -482,7 +524,7 @@ ax.set_xticks([0.75, 1, 1.5, 2], ["0.75", "1", "1.5", "2"])
 ax.set_xticks([], minor=True)
 ax.set_xlabel("Times higher when the answer fits (1 = no difference).\nEach dot is a game; the diamond is the average, with its 95% interval.",
               color=SOFT, fontsize=8)
-fig.suptitle({"described": "Games where we described one animal: what flipping an answer does to the animals that fit it"}.get(tag, f"The {tag} games"),
+fig.suptitle(LABEL + ": " + {"described": "games where we described one animal: what flipping an answer does to the animals that fit it"}.get(tag, f"the {tag} games"),
              x=0.02, ha="left", color=INK, fontsize=10)
 ax.tick_params(colors=SOFT, length=0)
 for s in ax.spines.values():

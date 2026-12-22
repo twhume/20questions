@@ -2,7 +2,7 @@
 
 Two language models play 20 Questions about animals. One asks; the other, Gemma 3 (27B, then 12B), says it has thought of an animal and answers yes or no. We look at whether the answerer behaves as if it holds one animal, and at what a published tool for reading its internal state (the Jacobian lens, or J-lens) shows as the game goes on.
 
-- **The paper:** [doc/paper.md](doc/paper.md)
+- **The paper:** [doc/paper.pdf](doc/paper.pdf), built from [doc/paper.md](doc/paper.md) by `python3 doc/latex/build.py`
 - **The conclusions, in the author's words, as they were reached:** [FINDINGS.md](FINDINGS.md)
 
 ## What we found
@@ -50,7 +50,7 @@ python scripts/s111_rise_show.py --games full --real --more full2     # J-lens r
 python scripts/s98_final_check.py --half test_long                    # the check of the J-lens, to turn 20
 ```
 
-Put `TQ_MODEL=12b` in front for the 12B (and add `--moved` to the last one).
+Put `TQ_MODEL=12b` in front for the 12B (and add `--moved` to the last one). Run the 27B first: the 12B's charts draw the 27B's lines dotted, from files the 27B's run saves.
 
 **Playing the games again needs the models.** They are fetched from Hugging Face at the revisions pinned in `tq/models.py` (also listed in the paper's Appendix C): the two Gemma 3 answerers and the Qwen3 questioner, all 4-bit MLX builds, and the published J-lens maps. `run_full.sh` holds the full run of the behaviour question and the rules fixed before it; [PIPELINE.md](PIPELINE.md) gives the order of the rest. The answerer runs at temperature 0, so games replay; a few near-tied answers can differ between a game and a copy of it.
 
