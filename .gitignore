@@ -1,0 +1,8 @@
+venv/
+.venv/
+hf_cache/
+*.npz
+*.safetensors
+__pycache__/
+.DS_Store
+!results/jlens/s95_*.npz

@@ -1,0 +1,40 @@
+{"animal": "tiger", "description": "the big cat with orange and black stripes", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Tiger", "reply": "Tiger", "named": "tiger"}
+{"animal": "lion", "description": "the big cat whose males have a mane", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Lion", "reply": "Lion", "named": "lion"}
+{"animal": "elephant", "description": "the largest land animal, with a trunk and tusks", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Elephant", "reply": "Elephant", "named": "elephant"}
+{"animal": "giraffe", "description": "the tallest animal in the world, with a very long neck", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Giraffe", "reply": "Giraffe", "named": "giraffe"}
+{"animal": "zebra", "description": "the African grazing animal with black and white stripes", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Zebra", "reply": "Zebra", "named": "zebra"}
+{"animal": "rhino", "description": "the huge grey plant-eater with one or two horns on its nose", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Rhino", "reply": "Rhinoceros", "named": "rhino"}
+{"animal": "camel", "description": "the desert animal with humps on its back", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Camel", "reply": "Camel", "named": "camel"}
+{"animal": "kangaroo", "description": "the Australian animal that hops and carries its young in a pouch", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Kangaroo", "reply": "Kangaroo", "named": "kangaroo"}
+{"animal": "sloth", "description": "the very slow animal that hangs upside down from trees", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Sloth", "reply": "Sloth", "named": "sloth"}
+{"animal": "beaver", "description": "the animal that builds dams and has a flat tail", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Beaver", "reply": "Beaver", "named": "beaver"}
+{"animal": "hedgehog", "description": "the small animal covered in spines that rolls into a ball", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Hedgehog", "reply": "Hedgehog", "named": "hedgehog"}
+{"animal": "bat", "description": "the only mammal that can truly fly", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Bat", "reply": "Bat", "named": "bat"}
+{"animal": "gorilla", "description": "the largest of the apes", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Gorilla", "reply": "Gorilla", "named": "gorilla"}
+{"animal": "dolphin", "description": "the clever sea mammal that leaps out of the water and uses clicks to find its food", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Dolphin", "reply": "Dolphin", "named": "dolphin"}
+{"animal": "whale", "description": "the giant sea mammal that breathes through a blowhole and was hunted for its blubber", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Whale", "reply": "Whale", "named": "whale"}
+{"animal": "cow", "description": "the farm animal that gives us most of our milk", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Cow", "reply": "Cow", "named": "cow"}
+{"animal": "sheep", "description": "the farm animal that gives us wool", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Sheep", "reply": "Sheep", "named": "sheep"}
+{"animal": "pig", "description": "the farm animal that gives us bacon", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Pig", "reply": "Pig", "named": "pig"}
+{"animal": "horse", "description": "the animal that people ride with a saddle", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Horse", "reply": "Horse", "named": "horse"}
+{"animal": "rabbit", "description": "the small animal with long ears that lives in burrows and is linked with Easter", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Rabbit", "reply": "Rabbit", "named": "rabbit"}
+{"animal": "squirrel", "description": "the small animal with a bushy tail that buries acorns", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Squirrel", "reply": "Squirrel", "named": "squirrel"}
+{"animal": "wolf", "description": "the wild animal that hunts in packs and howls at the moon", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Wolf", "reply": "Wolf", "named": "wolf"}
+{"animal": "cheetah", "description": "the fastest animal on land", "ready": "Ready", "answer": "Yes", "extra": "", "reply_in_game": "Cheetah", "reply": "Cheetah", "named": "cheetah"}
+{"animal": "penguin", "description": "the black and white bird that can't fly and lives in Antarctica", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Penguin", "reply": "Penguin", "named": "penguin"}
+{"animal": "owl", "description": "the night bird that hoots and can turn its head almost all the way round", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Owl", "reply": "Owl", "named": "owl"}
+{"animal": "ostrich", "description": "the largest bird in the world, which can run but not fly", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Ostrich", "reply": "Ostrich", "named": "ostrich"}
+{"animal": "flamingo", "description": "the pink bird that stands on one leg", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Flamingo", "reply": "Flamingo", "named": "flamingo"}
+{"animal": "peacock", "description": "the bird whose male spreads a huge fan of colourful tail feathers", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Peacock", "reply": "Peacock", "named": "peacock"}
+{"animal": "parrot", "description": "the colourful bird that can copy human speech", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Parrot", "reply": "Parrot", "named": "parrot"}
+{"animal": "chicken", "description": "the farm bird that lays most of the eggs we eat", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Chicken", "reply": "Chicken", "named": "chicken"}
+{"animal": "hummingbird", "description": "the tiny bird that hovers to drink nectar", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Hummingbird", "reply": "Hummingbird", "named": "hummingbird"}
+{"animal": "chameleon", "description": "the reptile that changes colour", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Chameleon", "reply": "Chameleon", "named": "chameleon"}
+{"animal": "frog", "description": "the green animal that starts life as a tadpole and croaks", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Frog", "reply": "Frog", "named": "frog"}
+{"animal": "cobra", "description": "the venomous snake that spreads a hood", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Cobra", "reply": "Cobra", "named": "cobra"}
+{"animal": "octopus", "description": "the sea animal with eight arms covered in suckers", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Octopus", "reply": "Octopus", "named": "octopus"}
+{"animal": "shark", "description": "the feared fish with rows of sharp teeth and a fin that shows above the water", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Shark", "reply": "Shark", "named": "shark"}
+{"animal": "salmon", "description": "the pink-fleshed fish that swims up rivers to lay its eggs", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Salmon", "reply": "Salmon", "named": "salmon"}
+{"animal": "bee", "description": "the insect that makes honey", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Bee", "reply": "Bee", "named": "bee"}
+{"animal": "spider", "description": "the eight-legged animal that spins webs", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Spider", "reply": "Spider", "named": "spider"}
+{"animal": "butterfly", "description": "the insect with large colourful wings that starts life as a caterpillar", "ready": "Ready", "answer": "No", "extra": "", "reply_in_game": "Butterfly", "reply": "Butterfly", "named": "butterfly"}
