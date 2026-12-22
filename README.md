@@ -9,9 +9,9 @@ Two language models play 20 Questions about animals. One asks; the other, Gemma 
 
 From the paper's abstract:
 
-> Consistent with Shanahan et al., we find strong behavioral evidence that the models do not commit to an initial choice (after 15 turns, 62% of ongoing 27B games and 69% of 12B games accept two or more animals), and internal-state readouts via the Jacobian lens that are consistent with a narrowing set of candidate answers, though less distinctly on the 12B model.
+> Consistent with Shanahan et al., we find strong behavioral evidence that the models do not commit to an initial choice (after 15 turns, 52 of 84 ongoing 27B games (62%) and 42 of 61 12B games (69%) accepted two or more animals), and internal-state readouts via the Jacobian lens that are consistent with a narrowing set of candidate answers, though less distinctly on the 12B model, where our check of the lens did not pass. The readouts are observational: we did not intervene on the model's internal state.
 
-The limits are in section 4.5 of the paper. The main ones: two models from one family; the internal readings are observations, not interventions; the check of the J-lens itself failed on the 12B; and several analyses were chosen after seeing earlier results.
+The limits are in section 4.6 of the paper. The main ones: two models from one family; the internal readings are observations, not interventions; the check of the J-lens itself failed on the 12B; and several analyses were chosen after seeing earlier results.
 
 ## What is in here
 

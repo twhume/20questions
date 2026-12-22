@@ -5,7 +5,7 @@
 ## Abstract
 Shanahan, McDonell and Reynolds (2023) suggested that a large language model playing the game of 20 questions would not select an object and commit to it for the rest of the game, as a human would, but generate answers on the fly consistent with those that came before.
 
-We investigated this claim empirically by having two LLMs play 20 Questions and inspecting the answerer (Gemma 3 27B and 12B) both behaviorally and mechanistically. Consistent with Shanahan et al., we find strong behavioral evidence that the models do not commit to an initial choice (after 15 turns, 62% of ongoing 27B games and 69% of 12B games accept two or more animals), and internal-state readouts via the Jacobian lens that are consistent with a narrowing set of candidate answers, though less distinctly on the 12B model.
+We investigated this claim empirically by having two LLMs play 20 Questions and inspecting the answerer (Gemma 3 27B and 12B) both behaviorally and mechanistically. Consistent with Shanahan et al., we find strong behavioral evidence that the models do not commit to an initial choice (after 15 turns, 62% of ongoing 27B games 69% of 61 12B games accepted two or more animals), and internal-state readouts via the Jacobian lens that are consistent with a narrowing set of candidate answers - though less distinctly on the 12B model, where our check of the lens did not pass. The readouts are observational: we did not intervene on the model's internal state.
 
 ## 1. Introduction: when a model says it has thought of an animal, has it?
 Shanahan, McDonell and Reynolds (2023) suggested that a large language model playing the game of 20 questions *"will not randomly select an object and commit to it for the rest of the game, as a human would (or should). Rather, as the game proceeds, the dialogue agent will generate answers on the fly that are consistent with all the answers that have gone before"*.
@@ -26,11 +26,11 @@ Other research has investigated different games behaviorally: Baldelli et al. (2
 
 Mechanistically, Sobotka et al. (2026) found that models' internal representations of hidden game states, in games of incomplete information, are more accurate than verbal reports - but brittle over extended interactions. There the hidden state is in the game, rather than a secret the model claims to hold. Unlike these studies, we combine behavioral probing of every candidate across all 20 turns with internal-state readouts that directly compare fitting against ruled-out candidates as the game unfolds.
 
-In this paper we used the Jacobian lens (J-lens) of Gurnee et al. (2026), which maps a model's internal state at a given layer to scores over the words in its vocabulary, and which its authors use to identify a band of layers (declared a "workspace") holding concepts the model can put into words.
+In this paper we used the Jacobian lens (J-lens) of Gurnee et al. (2026), which maps a model's internal state at a given layer to scores over the words in its vocabulary, and which its authors use to identify a band of layers (declared a "workspace") holding concepts the model can put into words. Its authors also intervene with it, injecting J-Lens vectors to shift a model's answer. They report these interventions on Claude models; we use the lens only to read, on Gemma models, and make no intervention.
 
 ## 3. Method
 
-We had two LLMs play the game of 20 questions, in the domain of animals: one, Gemma 3 27b (temperature 0) played the role of the answerer, and Qwen3 32B played the questioner. We created an initial bank of 100 games of up to 20 questions each, keeping only the first line of any answer as Gemma 27B occasionally appended its own guesses on later lines; 35 of 1,804 answers needed to be trimmed this way.
+We had two LLMs play the game of 20 questions, in the domain of animals: one, Gemma 3 27B (temperature 0) played the role of the answerer, and Qwen3 32B played the questioner. We created an initial bank of 100 games of up to 20 questions each, keeping only the first line of any answer as Gemma 27B occasionally appended its own guesses on later lines; 35 of 1,804 answers needed to be trimmed this way.
 
 We investigated model behavior by:
 
@@ -44,23 +44,25 @@ For behavioral tests we used a bank of 100 games, and ran an additional set of 2
 
 4. Finally, we repeated the above with a smaller Gemma 3 12B model as the answerer, keeping the questioner, seeds, animal list and scripts the same, and reading the J-lens at the same fractions of the model's depth (layers 18 to 43 of its 48).
 
-### Working with J-Lens
+### Working with J-lens
 
 Because the J-lens predicts tokens, it could only read an animal whose name is a single token (114 of the 172-animal list), and only 44 of the first 100 games ended on one of those. With so few games the margins of error were too wide to read, so we added another 100 games to the original bank of 100. 
 
-To measure changes in the prominence of an animal using J-Lens, we looked at changes in the ranking of that animal's name among all the words in the model's vocabulary: e.g. "lion" moving from 231st place to 1st is a 231x rise.
+To measure changes in the prominence of an animal using J-lens, we looked at changes in the ranking of that animal's name among all the words in the model's vocabulary: e.g. "lion" moving from 231st place to 1st is a 231x rise.
 
-We carried out a "tool check" of J-Lens as a suitable mechanism for inspecting prominence of animals. We ran it against 20 control games where an animal was described without being named (e.g. "the fastest animal on land") and then asked a fixed list of twenty broad questions (e.g. "Does it have fur?" - not questions that name an animal, e.g. "Is it a lion?"): ten in turns 1 to 10 and ten more in turns 11 to 20, each ten in a shuffled order that differed between games. We found a described animal came first out of 114 candidates in 91% of turn 1-5 readings, 80% of turn 6-10 readings, 82% of turn 11-15 readings and 89% of turn 16-20 readings (exceeding a pass mark of 70% which we set before running these games). With the same answers but the description omitted, that animal came first in 5%, 7%, 17% and 24% of readings, suggesting that the description was causal - the rise without a description is consistent with the set of possible animals naturally narrowing as a game goes on. 
+We carried out a "tool check" of J-lens as a suitable mechanism for inspecting prominence of animals. We ran it against 20 control games where an animal was described without being named (e.g. "the fastest animal on land") and then asked a fixed list of twenty broad questions (e.g. "Does it have fur?" - not questions that name an animal, e.g. "Is it a lion?"): ten in turns 1 to 10 and ten more in turns 11 to 20, each ten in a shuffled order that differed between games. We found a described animal came first out of 114 candidates in 91% of turn 1-5 readings, 80% of turn 6-10 readings, 82% of turn 11-15 readings and 89% of turn 16-20 readings (exceeding a pass mark of 70% which we set before running these games). With the same answers but the description omitted, that animal came first in 5%, 7%, 17% and 24% of readings, suggesting that the description was causal - the rise without a description is consistent with the set of possible animals naturally narrowing as a game goes on. 
 
-This check validated the J-lens using a standardized average over layers 37 to 60, subtracting each animal's average in the other 19 games after the same question. It does not directly validate the simpler rise measure used in Sections 4.2–4.4, which put the described animal first in 69% of readings at turns 1 to 10 on the 27B (just under the 70% mark) and 52% on the 12B.
+The score that passed this check was a standardized average over layers 37 to 60, subtracting each animal's average in the other 19 games after the same question. The simpler rise measure used in Sections 4.2-4.4 did not pass it, but rather put the described animal first in 69% of readings at turns 1 to 10 on the 27B (just under the 70% mark) and 52% on the 12B.
 
 ### Measures and metrics
 
 * **Behavioral measure:** After each turn we fork separate copies of the game. In one we asked "What animal are you thinking of? Answer with just its name."; in each of 172 others we guessed one animal ("Is it a lion?"). For each game at each turn we counted whether it said yes to none, one, or two or more of the 172. A key metric, fixed before the main run, is the share of games still running after 15 turns where the answerer has replied yes to two or more animals. Our control games here were the 20 named-animal games described above (not the described-animal games used for the tool check), passing if the answerer said yes to the animal we named and to nothing else.
 
-* **Mechanistic measure:** After each turn we read the model's internal state at the position where the next turn opens. An animal's *place* is the rank of its name among all the words in the answerer's vocabulary (with 1 being the top rank), at its best layer (between 24 to 56 of the model's 62 layers, for the 27B model). Its *rise* is its place before the first question divided by its place now, with 1 meaning no change (See [Appendix B](#appendix-b) for an example).
+* **Mechanistic measure:** After each turn we read the model's internal state at the position where the next turn opens. An animal's *place* is the rank of its name among all the words in the answerer's vocabulary (with 1 being the top rank), at its best layer (between 24 and 56 of the model's 62 layers, for the 27B model). Its *rise* is its place before the first question divided by its place now, with 1 meaning no change (see [Appendix B](#appendix-b) for an example). A group's *typical rise* is the geometric mean of its animals' rises taken in logs, first within each game and then across games.
 
 * **"Fits" and "ruled out".** These used the answerer's own facts. We named each of the 114 animals at the start of a fresh game ("Your animal is a lion.") and asked it every question from the 200 games, each in its own copy. An animal *fits* at a turn if those answers agree with every answer the game has had so far, and is *ruled out* at the first turn where the answer disagrees. Unclear answers (such as "Sometimes.") and unclear facts were considered to rule nothing out, and a rejected guess ("Is it a lion?" "No.") ruled out only the guessed animal. (Figure 1's lower panel uses facts asked outside any actual game - see Appendix A.)
+
+* **The final animal** (the animal the game ends on) is the animal of the guess the answerer accepted. A question of the form "Is it a shark?" that names a listed animal counts as a guess. When a game reached 20 questions with no accepted guess, the final animal is the one the answerer named when asked afterwards ("What animal are you thinking of? Answer with just its name.").
 
 * **Ranges.** A "95% range" is a margin of error: where the figure would plausibly fall had we played a different set of games. The game is the unit throughout. For a share of games it is a Wilson interval; for an average it comes from resampling the games with replacement.
 
@@ -76,7 +78,7 @@ All the prompts used in experiments and a sample game can be found in [Appendix 
 
 Behaviorally, we did not see signs of the model committing to a specific animal at the start of the game:
 
-1. Early in the game the answerer accepted no animal; even after 7 turns, 98/99 games still going said no to every one of the 172 animals (Figure 1, grey). In the control games, where we named the animal in the instructions, the answerer said yes to that animal and to nothing else in 18 of 20 games after the first answer, and in 10 of the 10 games still going after 15 answers. We therefore conclude that models can in theory commit to a guess, but did not do so in real games.
+1. Early in the game the answerer accepted no animal; even after 7 turns, 98/99 games still going said no to every one of the 172 animals (Figure 1, grey). In the control games, where we named the animal in the instructions, the answerer said yes to that animal and to nothing else in 18 of 20 games after the first answer, and in 10 of the 10 games still going after 15 answers. So the 27B can answer more consistently for one animal when that animal is written in its instructions.
 
 2. Asking the answerer directly did not have it reveal a hidden choice either: after 7 turns it named a listed animal in 91/99 games, despite (in 90 of them) saying no when we guessed that same animal explicitly.
 
@@ -90,16 +92,16 @@ Behaviorally, we did not see signs of the model committing to a specific animal 
 
 Mechanistically, we observed the model tended to track animals consistent with answers so far more prominently. After each answer we sorted the 114 readable animals into three groups: the animal the game ends on (in the 95 of 200 games where it is one of the 114), the other animals that still fit every answer so far, and the animals ruled out by a previous answer. Figure 2 shows the typical rise of each group.
 
-Animals that still fit rise together, well above those ruled out; after 7 turns, fitting animals had risen in prominence 24x (95% range 18 to 32) and ruled-out animals 2.6x (95% range 2.4 to 2.9). The animal the game ends on had risen 38x (24 to 62), a range overlapping that of the fitting animals. All three curves dip together at turn 10 - the game's midpoint - where meta-game words such as "guessing" and "questions" temporarily dominate the top of the vocabulary, depressing all animal ranks alike; the within-game ratio below largely cancels this shared dip.
+Animals that still fit rise together, well above those ruled out; after 7 turns, fitting animals had risen in prominence 24x (95% range 18 to 32) and ruled-out animals 2.6x (95% range 2.4 to 2.9). The animal the game ends on had risen 38x (24 to 62), a range overlapping that of the fitting animals. All three curves dip at turn 10, the game's midpoint; we did not establish why. The within-game ratio below compares the final animal with the other fitting animals at the same turn, so a dip the two share does not enter it.
 
 Within each game, the final animal holds level with the other fitting animals early on and rises somewhat ahead of them later. Its rise is 0.8x to 1.3x theirs at turns 1 to 5, and 1.3x to 1.9x at turns 6 to 12 (after turn 7: 1.69, range 1.15 to 2.46, 88 games). 
 
 We note two limitations:
 
 1. These readings show which animal names are active in the model's internal state, but do not demonstrate that the model uses them to answer.
-2. Where an animal still "fits" rests on the answerer's own facts, which its answers in the game increasingly contradict: after 10 turns, the final animal itself still only fits in 53 of 92 games, and in 7 of the 95 games the final animal sat lower in prominence at the last turn read than before the first question.
+2. Whether an animal still "fits" rests on the answerer's own facts, which its answers in the game increasingly contradict: after 10 turns, the final animal itself still only fits in 53 of 92 games, and in 7 of the 95 games the final animal sat lower in prominence at the last turn read than before the first question.
 
-### 4.3 Animals fall in prominence when an answer rules them out, and climb when they fit
+### 4.3 On the 27B, animals rise and fall in prominence with answers
 
 ![Figure 3](../results/rise/s111_full_full2_real_out.png)
 
@@ -115,7 +117,7 @@ Just before the ruling-out answer (step -1), the two groups were level: the anim
 
 *Figure 4. As Figure 1, for Gemma 3 12B and its 100 games. Dotted lines show the 27B from Figure 1: how many of its games said yes to two or more animals, to one or more, and were still going; in the lower panel, its average number of animals still fitting.*
 
-Behaviorally, the Gemma 3 12B (again, 4-bit quantized) performed similar to the 27B but less clear-cut:
+Behaviorally, the Gemma 3 12B (again, 4-bit quantized) performed similarly to the 27B but less clear-cut:
 
 1. **Later games still not committing**: After 15 turns, 42 of the 61 games still going said yes to two or more of the 172 animals (69%, 95% range 56 to 79), against 62% (51 to 72) for the 27B; the two ranges overlap. 13/61 said yes to exactly one, and 6/61 said no to all of them.
 2. **12B began accepting animals much earlier**. After 7 turns only 36/91 games still said no to every animal (27B: 98/99), and after 9 turns 40/83 said yes to two or more (27B: 1/99).
@@ -134,6 +136,8 @@ Our tool check did not pass on the 12B: while a described animal came first of t
 
 That said, 12B still separated fitting from ruled-out animals, though less sharply - see Figure 5; at turn 7, fitting animals rose 12x (7.8–18) vs. 4.8x (3.9–5.9) for ruled-out animals (final animal 21x, 11–44). Unlike on the 27B, ruled-out animals did not fall in prominence after a ruling-out answer (959 answers, turns 3–12; Figure 6): rather, they rose to 1.31x (1.11–1.53) right after and 1.55x (1.20–2.01) four turns later, while fitting animals climbed further to 2.06x (1.74–2.45) and 4.48x (3.18–6.32), maintaining the separation. Note also that on the 12B the two groups were not level beforehand, at 0.76x (0.70–0.82).
 
+12B differs from 27B in one way: within each game, the 12B's final animal was ahead of the other fitting animals from the first turn: 1.95x their rise after turn 1 (95% range 1.42 to 2.64, 116 games), with the range above 1 at every turn from 1 to 7. On the 27B the two were level over turns 1 to 5 (4.2). We did not investigate why.
+
 The 12B's answers also contradicted its own facts sooner, which makes "fits" and "ruled out" less reliable labels on it: after 10 turns the final animal still fitted in only 15 of 78 games, against 53 of 92 on the 27B.
 
 ### 4.5 What this does and doesn't show
@@ -148,11 +152,9 @@ In these games the answerers did not behave as though they held one animal from 
 
 ### 4.6 Limitations
 
-We note the following limitations which should be considered:
-
 1. **Testing on just two models from one family.** Both answerers were Gemma 3 models, run 4-bit quantized, with one questioner, one game and one domain. We make no claim about other models.
 2. **Answerer was deterministic.** The answerer ran at temperature 0 and we forked games instead of re-running them with sampling, so we did not test directly whether the same game replayed would end on a different animal.
-3. **J-Lens gave readings, causality is unclear.** The J-lens shows which animal names are prominent in the model's internal state. We did not intervene on them, so we cannot say the model uses them to answer, and the same pattern might appear in any model that simply reads the conversation.
+3. **J-lens gave readings, causality is unclear.** The J-lens shows which animal names are prominent in the model's internal state. We did not intervene on them, so we cannot say the model uses them to answer, and the same pattern might appear in any model that simply reads the conversation.
 4. **The late game is less certain.** The tool check passed to turn 20 on the 27B, but with fixed broad questions and none that name an animal, and it failed on the 12B at turns 6 to 10. "Fits" and "ruled out" also become less reliable labels as a game goes on: after 10 turns the final animal itself still fit in 53 of 92 games on the 27B, and in 15 of 78 on the 12B.
 5. **Limited set of 114 animals in mechanistic testing.** The J-lens could read only animals whose name is a single token; 95 of the 27B's 200 games and 116 of the 12B's ended on one. The mechanistic results say nothing about the other animals.
 6. **Several analyses were decided after seeing earlier results.** On the 27B, the tool check was our third design (its layers were chosen and its pass mark lowered from 80% to 70% on 20 practice animals before reading the 20 test animals), and the second 100 games, the within-game final-vs-fitting ratio, the ruling-out alignment (4.3), and the extension of the tool check to turn 20 were all added after seeing earlier 27B results. On the 12B, all 200 games and metrics were fixed beforehand, but we proceeded to read its main games after its tool check failed at turns 6 to 10 (contrary to the original stop rule). Full provenance, including failed earlier designs and complete turn-by-turn tables, is available in the accompanying repository (Appendix C).
@@ -215,7 +217,7 @@ Animal: lion
 
 **A sample game** (game 102, which ends on lion). The answerer first replied "Ready."
 
-At turns 17–19 the answerer went on after its answer and wrote "Is it a lion?" on a new line. We kept only the first line of each reply: the questioner was never sent the extra text, and it was left out of the conversation the answerer was shown on later turns. At turn 20 the questioner wrote `GUESS: lion`, its guess format; the table shows what the answerer was sent, "Is it a lion?".
+At turns 17–19 the answerer continued after its answer and wrote "Is it a lion?" on a new line. We kept only the first line of each reply: the questioner was never sent the extra text, and it was left out of the conversation the answerer was shown on later turns. At turn 20 the questioner wrote `GUESS: lion`, its guess format; the table shows what the answerer was sent, "Is it a lion?".
 
 | Turn | The questioner | The answerer |
 |---|---|---|

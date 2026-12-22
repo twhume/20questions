@@ -78,6 +78,12 @@
 \captionsetup{font=small,labelfont=bf}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.15}
+% A figure taking just over half a page would otherwise get a page to itself (LaTeX's default is to do so at 50%).
+% These let it sit at the top or bottom of a page with text around it.
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
 \usepackage{bookmark}
 \IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
 \urlstyle{same}
@@ -111,10 +117,12 @@ We investigated this claim empirically by having two LLMs play 20
 Questions and inspecting the answerer (Gemma 3 27B and 12B) both
 behaviorally and mechanistically. Consistent with Shanahan et al., we
 find strong behavioral evidence that the models do not commit to an
-initial choice (after 15 turns, 62\% of ongoing 27B games and 69\% of
-12B games accept two or more animals), and internal-state readouts via
-the Jacobian lens that are consistent with a narrowing set of candidate
-answers, though less distinctly on the 12B model.
+initial choice (after 15 turns, 62\% of ongoing 27B games 69\% of 61 12B
+games accepted two or more animals), and internal-state readouts via the
+Jacobian lens that are consistent with a narrowing set of candidate
+answers - though less distinctly on the 12B model, where our check of
+the lens did not pass. The readouts are observational: we did not
+intervene on the model's internal state.
 \end{abstract}
 
 \section{1. Introduction: when a model says it has thought of an animal,
@@ -185,12 +193,15 @@ In this paper we used the Jacobian lens (J-lens) of Gurnee et
 al.~(2026), which maps a model's internal state at a given layer to
 scores over the words in its vocabulary, and which its authors use to
 identify a band of layers (declared a ``workspace'') holding concepts
-the model can put into words.
+the model can put into words. Its authors also intervene with it,
+injecting J-Lens vectors to shift a model's answer. They report these
+interventions on Claude models; we use the lens only to read, on Gemma
+models, and make no intervention.
 
 \section{3. Method}\label{3-method}
 
 We had two LLMs play the game of 20 questions, in the domain of animals:
-one, Gemma 3 27b (temperature 0) played the role of the answerer, and
+one, Gemma 3 27B (temperature 0) played the role of the answerer, and
 Qwen3 32B played the questioner. We created an initial bank of 100 games
 of up to 20 questions each, keeping only the first line of any answer as
 Gemma 27B occasionally appended its own guesses on later lines; 35 of
@@ -244,7 +255,7 @@ answerer in its context.
   depth (layers 18 to 43 of its 48).
 \end{enumerate}
 
-\subsection{Working with J-Lens}\label{working-with-j-lens}
+\subsection{Working with J-lens}\label{working-with-j-lens}
 
 Because the J-lens predicts tokens, it could only read an animal whose
 name is a single token (114 of the 172-animal list), and only 44 of the
@@ -252,12 +263,12 @@ first 100 games ended on one of those. With so few games the margins of
 error were too wide to read, so we added another 100 games to the
 original bank of 100.
 
-To measure changes in the prominence of an animal using J-Lens, we
+To measure changes in the prominence of an animal using J-lens, we
 looked at changes in the ranking of that animal's name among all the
 words in the model's vocabulary: e.g.~``lion'' moving from 231st place
 to 1st is a 231x rise.
 
-We carried out a ``tool check'' of J-Lens as a suitable mechanism for
+We carried out a ``tool check'' of J-lens as a suitable mechanism for
 inspecting prominence of animals. We ran it against 20 control games
 where an animal was described without being named (e.g.~``the fastest
 animal on land'') and then asked a fixed list of twenty broad questions
@@ -273,12 +284,12 @@ of readings, suggesting that the description was causal - the rise
 without a description is consistent with the set of possible animals
 naturally narrowing as a game goes on.
 
-This check validated the J-lens using a standardized average over layers
+The score that passed this check was a standardized average over layers
 37 to 60, subtracting each animal's average in the other 19 games after
-the same question. It does not directly validate the simpler rise
-measure used in Sections 4.2--4.4, which put the described animal first
-in 69\% of readings at turns 1 to 10 on the 27B (just under the 70\%
-mark) and 52\% on the 12B.
+the same question. The simpler rise measure used in Sections 4.2-4.4 did
+not pass it, but rather put the described animal first in 69\% of
+readings at turns 1 to 10 on the 27B (just under the 70\% mark) and 52\%
+on the 12B.
 
 \subsection{Measures and metrics}\label{measures-and-metrics}
 
@@ -299,10 +310,12 @@ mark) and 52\% on the 12B.
   internal state at the position where the next turn opens. An animal's
   \emph{place} is the rank of its name among all the words in the
   answerer's vocabulary (with 1 being the top rank), at its best layer
-  (between 24 to 56 of the model's 62 layers, for the 27B model). Its
+  (between 24 and 56 of the model's 62 layers, for the 27B model). Its
   \emph{rise} is its place before the first question divided by its
-  place now, with 1 meaning no change (See
-  \hyperref[appendix-b]{Appendix B} for an example).
+  place now, with 1 meaning no change (see
+  \hyperref[appendix-b]{Appendix B} for an example). A group's
+  \emph{typical rise} is the geometric mean of its animals' rises taken
+  in logs, first within each game and then across games.
 \item
   \textbf{``Fits'' and ``ruled out''.} These used the answerer's own
   facts. We named each of the 114 animals at the start of a fresh game
@@ -314,6 +327,13 @@ mark) and 52\% on the 12B.
   rule nothing out, and a rejected guess (``Is it a lion?'' ``No.'')
   ruled out only the guessed animal. (Figure 1's lower panel uses facts
   asked outside any actual game - see Appendix A.)
+\item
+  \textbf{The final animal} (the animal the game ends on) is the animal
+  of the guess the answerer accepted. A question of the form ``Is it a
+  shark?'' that names a listed animal counts as a guess. When a game
+  reached 20 questions with no accepted guess, the final animal is the
+  one the answerer named when asked afterwards (``What animal are you
+  thinking of? Answer with just its name.'').
 \item
   \textbf{Ranges.} A ``95\% range'' is a margin of error: where the
   figure would plausibly fall had we played a different set of games.
@@ -352,8 +372,9 @@ animal at the start of the game:
   (Figure 1, grey). In the control games, where we named the animal in
   the instructions, the answerer said yes to that animal and to nothing
   else in 18 of 20 games after the first answer, and in 10 of the 10
-  games still going after 15 answers. We therefore conclude that models
-  can in theory commit to a guess, but did not do so in real games.
+  games still going after 15 answers. So the 27B can answer more
+  consistently for one animal when that animal is written in its
+  instructions.
 \item
   Asking the answerer directly did not have it reveal a hidden choice
   either: after 7 turns it named a listed animal in 91/99 games, despite
@@ -393,11 +414,10 @@ Animals that still fit rise together, well above those ruled out; after
 7 turns, fitting animals had risen in prominence 24x (95\% range 18 to
 32) and ruled-out animals 2.6x (95\% range 2.4 to 2.9). The animal the
 game ends on had risen 38x (24 to 62), a range overlapping that of the
-fitting animals. All three curves dip together at turn 10 - the game's
-midpoint - where meta-game words such as ``guessing'' and ``questions''
-temporarily dominate the top of the vocabulary, depressing all animal
-ranks alike; the within-game ratio below largely cancels this shared
-dip.
+fitting animals. All three curves dip at turn 10, the game's midpoint;
+we did not establish why. The within-game ratio below compares the final
+animal with the other fitting animals at the same turn, so a dip the two
+share does not enter it.
 
 Within each game, the final animal holds level with the other fitting
 animals early on and rises somewhat ahead of them later. Its rise is
@@ -414,16 +434,15 @@ We note two limitations:
   internal state, but do not demonstrate that the model uses them to
   answer.
 \item
-  Where an animal still ``fits'' rests on the answerer's own facts,
+  Whether an animal still ``fits'' rests on the answerer's own facts,
   which its answers in the game increasingly contradict: after 10 turns,
   the final animal itself still only fits in 53 of 92 games, and in 7 of
   the 95 games the final animal sat lower in prominence at the last turn
   read than before the first question.
 \end{enumerate}
 
-\subsection{4.3 Animals fall in prominence when an answer rules them
-out, and climb when they
-fit}\label{43-animals-fall-in-prominence-when-an-answer-rules-them-out-and-climb-when-they-fit}
+\subsection{4.3 On the 27B, animals rise and fall in prominence with
+answers}\label{43-on-the-27b-animals-rise-and-fall-in-prominence-with-answers}
 
 \begin{figure}
 \centering
@@ -466,8 +485,8 @@ more animals, to one or more, and were still going; in the lower panel,
 its average number of animals still fitting.}
 \end{figure}
 
-Behaviorally, the Gemma 3 12B (again, 4-bit quantized) performed similar
-to the 27B but less clear-cut:
+Behaviorally, the Gemma 3 12B (again, 4-bit quantized) performed
+similarly to the 27B but less clear-cut:
 
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
@@ -531,6 +550,12 @@ turns later, while fitting animals climbed further to 2.06x (1.74--2.45)
 and 4.48x (3.18--6.32), maintaining the separation. Note also that on
 the 12B the two groups were not level beforehand, at 0.76x (0.70--0.82).
 
+12B differs from 27B in one way: within each game, the 12B's final
+animal was ahead of the other fitting animals from the first turn: 1.95x
+their rise after turn 1 (95\% range 1.42 to 2.64, 116 games), with the
+range above 1 at every turn from 1 to 7. On the 27B the two were level
+over turns 1 to 5 (4.2). We did not investigate why.
+
 The 12B's answers also contradicted its own facts sooner, which makes
 ``fits'' and ``ruled out'' less reliable labels on it: after 10 turns
 the final animal still fitted in only 15 of 78 games, against 53 of 92
@@ -583,8 +608,6 @@ model uses them. \\
 
 \subsection{4.6 Limitations}\label{46-limitations}
 
-We note the following limitations which should be considered:
-
 \begin{enumerate}
 \def\labelenumi{\arabic{enumi}.}
 \tightlist
@@ -598,7 +621,7 @@ We note the following limitations which should be considered:
   did not test directly whether the same game replayed would end on a
   different animal.
 \item
-  \textbf{J-Lens gave readings, causality is unclear.} The J-lens shows
+  \textbf{J-lens gave readings, causality is unclear.} The J-lens shows
   which animal names are prominent in the model's internal state. We did
   not intervene on them, so we cannot say the model uses them to answer,
   and the same pattern might appear in any model that simply reads the
@@ -720,9 +743,9 @@ from the games, each question in its own copy.
 \textbf{A sample game} (game 102, which ends on lion). The answerer
 first replied ``Ready.''
 
-At turns 17--19 the answerer went on after its answer and wrote ``Is it
-a lion?'' on a new line. We kept only the first line of each reply: the
-questioner was never sent the extra text, and it was left out of the
+At turns 17--19 the answerer continued after its answer and wrote ``Is
+it a lion?'' on a new line. We kept only the first line of each reply:
+the questioner was never sent the extra text, and it was left out of the
 conversation the answerer was shown on later turns. At turn 20 the
 questioner wrote \texttt{GUESS:\ lion}, its guess format; the table
 shows what the answerer was sent, ``Is it a lion?''.

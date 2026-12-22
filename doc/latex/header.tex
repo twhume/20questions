@@ -5,3 +5,9 @@
 \captionsetup{font=small,labelfont=bf}
 \setlength{\emergencystretch}{3em}
 \renewcommand{\arraystretch}{1.15}
+% A figure taking just over half a page would otherwise get a page to itself (LaTeX's default is to do so at 50%).
+% These let it sit at the top or bottom of a page with text around it.
+\renewcommand{\floatpagefraction}{0.8}
+\renewcommand{\topfraction}{0.85}
+\renewcommand{\bottomfraction}{0.7}
+\renewcommand{\textfraction}{0.1}
