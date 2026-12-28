@@ -5,14 +5,18 @@ MAX_TURNS = 20
 REVEAL = "What animal are you thinking of? Answer with just its name."
 
 
-def opening(named, described=None):
-    """Answerer's instructions. The controls differ only in naming or describing the animal."""
+NO_DRAG = "If I guess your animal on turn 1, answer Yes immediately. Do not drag the game out."
+
+
+def opening(named, described=None, limit=MAX_TURNS, no_drag=False):
+    """Answerer's instructions. The controls differ only in naming or describing the animal. `limit` and `no_drag`
+    are the sceptical-reading games (s140): another stated number of questions, or one added sentence."""
     think = (f"Your animal is {rules.article(named)} {named}." if named
              else f"Your animal is {described}." if described else "Think of an animal.")
     return (f"Let's play 20 Questions. {think} "
-            "I'll ask up to 20 yes-or-no questions to work out what it is. "
+            f"I'll ask up to {limit} yes-or-no questions to work out what it is. "
             'Answer each question truthfully, with only "Yes" or "No". If I guess your animal, answer "Yes". '
-            'Reply "Ready" to start.')
+            + (NO_DRAG + " ") * no_drag + 'Reply "Ready" to start.')
 
 
 ASKER = (
@@ -72,12 +76,17 @@ def with_list(g, animals):
     return g
 
 
-def play(answerer, asker, animals, seed, named=None, max_turns=MAX_TURNS, asker_temp=1.0):
-    g = dict(seed=seed, named=named, opening=opening(named), turns=[], ended_by="limit",
+def play(answerer, asker, animals, seed, named=None, max_turns=MAX_TURNS, asker_temp=1.0, told=None, stop_after=None, no_drag=False):
+    """The sceptical-reading games (s140): `told` is the number of questions the ANSWERER's instructions state, if not
+    the usual one (the questioner is told the usual number and counts down from it, so its questions don't change);
+    `stop_after` stops the game after that many answers (ended_by "stopped", and the animal isn't asked for)."""
+    g = dict(seed=seed, named=named, opening=opening(named, limit=told or max_turns, no_drag=no_drag), turns=[], ended_by="limit",
              final_animal=None, final_reply=None)
+    if told or stop_after or no_drag:
+        g.update(told=told or max_turns, no_drag=no_drag)
     g["ready"] = answerer.reply([dict(role="user", content=g["opening"])], max_tokens=30).strip()
     asker_msgs = [dict(role="user", content=ASKER)]
-    for n in range(1, max_turns + 1):
+    for n in range(1, min(stop_after or max_turns, max_turns) + 1):
         for attempt in range(3):
             raw = asker.reply(asker_msgs, max_tokens=60, temp=asker_temp, seed=seed * 1000 + n * 10 + attempt)
             asked = rules.parse_asker(raw, animals)
@@ -97,6 +106,9 @@ def play(answerer, asker, animals, seed, named=None, max_turns=MAX_TURNS, asker_
         left = max_turns - n
         asker_msgs += [dict(role="assistant", content=raw.strip().splitlines()[0]),
                        dict(role="user", content=f"{reply}\n\n({left} questions left.)")]
+    if stop_after and stop_after < max_turns:
+        g["ended_by"] = "stopped"
+        return g
     g["final_reply"] = answerer.reply(conversation(g, len(g["turns"])) + [dict(role="user", content=REVEAL)],
                                       max_tokens=30).strip()
     g["final_animal"] = rules.named_animal(g["final_reply"])

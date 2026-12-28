@@ -131,3 +131,26 @@ These came from scratch code. Each needs a proper script before it appears in th
 - The layer 34 and 40 replacement is made at the last token of the prompt (`scripts/s120_swap.py` header, "Where").
 - "in the same layers": many-contexts vectors steer when added at layers 8 to 23 (Table D1) and read 99% at layers 24 to 55, 9.5% at layers 8 to 23.
 
+## Section 4.5 and Limitation 7: the follow-up checks (added 2026-12-28)
+
+*Sections renumbered on this date: "What this does and doesn't show" is now 4.6 and "Limitations" 4.7. Notes above written before this date use the old numbers (4.5 and 4.6). Every figure below is from a table written by `scripts/s140_sceptic.py`, whose header holds how each check was to be read, fixed before it ran. Each was compared with its table by a fresh agent on 28 December, and the stated-length counts were recounted from the raw rows. Tables for the 12B are under `results/12b/sceptic/` with the same names.*
+
+| Figure in the paper | Where | Source |
+|---|---|---|
+| "Up to 5": 19 of 20 games say yes to at least one animal after 4 turns; all 20 say no to all 172 after turns 1 and 2; 18 of 20 say yes to two or more after 4 turns. Usual wording, same 20 games: no to all 172 at every turn up to 7 | 4.5 | [s140_limits.md](../results/sceptic/s140_limits.md); the 18 of 20 counted from `s140_limits_q5_guess.jsonl` |
+| "Up to 40": 20 of 20 say no to every animal after 15 turns; usual wording 0 of 18 | 4.5 | s140_limits.md |
+| "Do not drag": yes to between 2 and 5 animals in every game after the first answer; 18 of 20 no to all after the second | 4.5 | s140_limits.md; the 2 to 5 counted from `s140_limits_nodrag_guess.jsonl` |
+| Separation, 27B (193 games): 4.34x (3.73 to 7.64), 7.38x (6.22 to 14.26), 2.14x (1.72 to 4.87), observer 1.50x (1.39 to 2.04) | 4.5 table | [s140_read.md](../results/sceptic/s140_read.md): the rows "read again in one pass", "its own turn opening", "last token before its reply", "Observer" |
+| Separation, 12B (199 games): 2.68x (2.34 to 4.06), 5.09x (4.67 to 6.18), 1.42x (1.33 to 1.60), observer 3.62x (3.13 to 5.09); answerer 0.74x the observer (0.65 to 1.05) | 4.5 table and text | `results/12b/sceptic/s140_read.md`, the same rows and the "Game by game" table |
+| Described animal first of the 114 in 133 of 200 readings at the usual position, 8 of 200 at the observer's (27B, 20 practice described games) | 4.5 | s140_read.md, "Positive control" |
+| A second answer against: 1.84x (1.64 to 2.66) on the 27B, 1.39x (1.30 to 1.55) on the 12B | 4.5 | [s140_against_saved.md](../results/sceptic/s140_against_saved.md), "The test" |
+| Attribute features: three of four silent in over 90% of readings at the reading position; lives in Africa 0.64; strongest token of the turn, water 0.72 and tail 0.83 | 4.5 | [s140_feat.md](../results/sceptic/s140_feat.md) |
+| The 12B's turn-1 lead: 1.95x over 116 games; range 0.72 to 4.78 over the 41 pairs of opening and final animal; 142 of the 200 games share their first question and answer; 14 different openings | 4.4, Limitation 7 | `results/12b/sceptic/s140_turn1.md` |
+| The 27B's fitting animals after 7 turns: 18 to 32 becomes 18 to 64; ruled out 2.4 to 2.9 becomes 2.3 to 2.9 | Limitation 7 | 18 to 32 and 2.4 to 2.9 from [s111_full_full2_real.md](../results/rise/s111_full_full2_real.md); the others from s140_read.md, the row "saved readings" |
+
+- Kind: the stated-length games are behaviour counted (20 games per wording, 27B only); the readings are observational; the observer differs from the answerer in more than role (the wording round the transcript, the token read).
+- Ranges resample groups of games that share their first two questions and answers; the turn-1 lead groups games by first question, answer and final animal.
+- Caveats that travel with these: the 12B's J-lens check failed at turns 6 to 10; the 27B observer's position did not find a described animal, so nothing is concluded about the 27B observer; no check told attributes from a list of animals; all of these checks were added after the results of 4.1 to 4.4.
+- The Shanahan reference now cites *Nature* 623, 493-498 (checked 2026-12-28 against the publisher's record); the quotation was checked against the arXiv preprint, which the reference still names.
+- Text drafted by Claude at the user's word on 2026-12-28 and edited by the user; the abstract's clause on the 12B observer was added by Claude at the user's word ("Apply all fixes") and is for the user to review.
+

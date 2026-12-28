@@ -9,20 +9,21 @@ Two language models play 20 Questions about animals. One asks; the other, Gemma 
 
 From the paper's abstract:
 
-> Consistent with Shanahan et al., we find strong behavioral evidence that the models do not commit to an initial choice (after 15 turns, 62% of ongoing 27B games and 69% of 12B games accepted guesses of two or more animals), and internal-state readouts via the Jacobian lens that are consistent with a narrowing set of candidate answers - though less distinctly on the 12B model. The readouts were observational only: attempts to intervene on the 27B model's internal state found no compact representation that both read and steered an answer in the same layers - the best vectors steered answers when added in early layers, but read the animal only in later ones (See [Appendix D](doc/paper.md#appendix-d)).
+> Consistent with Shanahan et al., we find strong behavioral evidence that the models do not commit to an initial choice (after 15 turns, 62% of ongoing 27B games and 69% of 12B games accepted guesses of two or more animals). Internal-state readouts via the Jacobian lens are consistent with a narrowing set of candidate answers - though less distinctly on the 12B model, which showed the pattern at least as strongly when merely reading the game as a transcript. The readouts were observational only: attempts to intervene on the 27B model's internal state found no compact representation that both read and steered an answer in the same layers - the best vectors steered answers when added in early layers, but read the animal only in later ones (see [Appendix D](doc/paper.md#appendix-d)).
 
-The limits are in section 4.6 of the paper. The main ones: two models from one family; the internal readings are observations, and our attempts to show them causal on the 27B did not succeed (the paper's Appendix D); the check of the J-lens itself failed on the 12B, and the simpler measure the results use did not pass that check on either model; and several analyses were chosen after seeing earlier results.
+The limits are in section 4.7 of the paper. The main ones: two models from one family; the internal readings are observations, and our attempts to show them causal on the 27B did not succeed (the paper's Appendix D); the check of the J-lens itself failed on the 12B, and the simpler measure the results use did not pass that check on either model; and several analyses were chosen after seeing earlier results.
 
 ## What is in here
 
 | Path | What it is |
 |---|---|
 | `tq/` | The library: playing games, the rules for reading answers, the J-lens readout, the measures, the statistics. Tested. |
-| `scripts/` | One thin runner per stage (`s10_play.py` … `s111_rise_show.py`). Each header states its rules. `s120_swap.py`, `s121_swap_show.py` and `s130_feat.py` are the attempts to intervene (the paper's Appendix D). |
+| `scripts/` | One thin runner per stage (`s10_play.py` … `s111_rise_show.py`). Each header states its rules. `s120_swap.py`, `s121_swap_show.py` and `s130_feat.py` are the attempts to intervene (the paper's Appendix D). `s140_sceptic.py` holds the follow-up checks against other explanations (the paper's section 4.5). |
 | [PIPELINE.md](PIPELINE.md) | One line per live script: what it does, what it writes, what it needs. |
 | `results/` | The 27B's saved games, readings, tables and charts. Each file is named after the script that wrote it. |
 | `results/12b/` | The same for the 12B, under the same names. |
 | `results/swap/`, `results/feat/` | The saved replies and tables behind Appendix D (27B only). |
+| `results/sceptic/`, `results/12b/sceptic/` | The saved games, readings and tables behind the follow-up checks (section 4.5). |
 | `doc/` | The paper, the experiment's plan ([brief-experiment.md](doc/brief-experiment.md)), the plan and record of the J-lens check, and the claims ledger. |
 | `data/` | The J-lens authors' own test prompts (see [data/README.md](data/README.md)). |
 | `tests/` | Unit tests for the library. |
@@ -69,4 +70,4 @@ This is a cleaned copy of the working repository. Pilot runs, exploratory looks 
 - The Jacobian lens is from Gurnee, Sofroniew et al. (2026), [Verbalizable Representations Form a Global Workspace in Language Models](https://transformer-circuits.pub/2026/workspace/index.html). The maps used here are the published ones from `neuronpedia/jacobian-lens` on Hugging Face.
 - The prompts in `data/` are from [anthropics/jacobian-lens](https://github.com/anthropics/jacobian-lens), Apache License 2.0, unchanged.
 - The Gemma 3 models are used under Google's Gemma terms.
-- This repository has no licence file yet.
+- The code is under the [MIT License](LICENSE). The paper, the other documents and the saved games, readings, tables and charts are under [Creative Commons Attribution 4.0](LICENSE-CC-BY-4.0.md).
