@@ -1,0 +1,503 @@
+{"id": 0, "animal": "mouse", "question": "Does it eat meat?", "model_answer": "no", "verdict": "doubtful", "note": "mice are omnivores and do eat insects/meat scraps"}
+{"id": 1, "animal": "octopus", "question": "Is it a predator?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 2, "animal": "fossa", "question": "Does it live primarily in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 3, "animal": "butterfly", "question": "Does your animal have fins?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 4, "animal": "leopard", "question": "Is your animal a big cat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 5, "animal": "hamster", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 6, "animal": "bee", "question": "Is your animal a fish?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 7, "animal": "duck", "question": "Is it a land animal?", "model_answer": "no", "verdict": "doubtful", "note": "waterfowl; lives on both land and water"}
+{"id": 8, "animal": "sparrow", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 9, "animal": "kangaroo", "question": "Is it a land animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 10, "animal": "elephant", "question": "Does it have stripes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 11, "animal": "owl", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 12, "animal": "vulture", "question": "Does it live in Africa?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 13, "animal": "hummingbird", "question": "Does your animal have a backbone?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 14, "animal": "elephant", "question": "Does it eat insects?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 15, "animal": "butterfly", "question": "Does it live in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 16, "animal": "rabbit", "question": "Is your animal a mammal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 17, "animal": "llama", "question": "Is it a land animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 18, "animal": "butterfly", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 19, "animal": "flamingo", "question": "Does it have colorful feathers or is it mostly the same color?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 20, "animal": "swan", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 21, "animal": "pike", "question": "Does it live in the wilderness or forests?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 22, "animal": "crow", "question": "Is your animal a fish?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 23, "animal": "wasp", "question": "Does it primarily eat meat?", "model_answer": "no", "verdict": "doubtful", "note": "adults feed mostly on sugars but hunt prey for larvae"}
+{"id": 24, "animal": "coyote", "question": "Is it a carnivore?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 25, "animal": "otter", "question": "Does it have fur?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 26, "animal": "jellyfish", "question": "Does your animal live exclusively in saltwater?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 27, "animal": "flamingo", "question": "Does it climb trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 28, "animal": "stork", "question": "Does it live in a tree?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 29, "animal": "starfish", "question": "Does it live in a group or herd?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 30, "animal": "spider", "question": "Does it have wings?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 31, "animal": "bear", "question": "Does it eat insects?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 32, "animal": "goat", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 33, "animal": "raccoon", "question": "Is it found mainly in Africa?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 34, "animal": "shark", "question": "Does it primarily eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 35, "animal": "zebra", "question": "Is it a land animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 36, "animal": "slug", "question": "Is your animal found in Africa?", "model_answer": "no", "verdict": "doubtful", "note": "slugs occur worldwide incl. Africa, though not a characteristically African animal"}
+{"id": 37, "animal": "oyster", "question": "Does it live primarily in the trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 38, "animal": "chicken", "question": "Does it live in a tree?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 39, "animal": "crab", "question": "Does it live in water?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 40, "animal": "wolf", "question": "Does it have a shell?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 41, "animal": "slug", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 42, "animal": "ostrich", "question": "Is it a land animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 43, "animal": "gecko", "question": "Does it live primarily in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 44, "animal": "eagle", "question": "Is your animal a mammal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 45, "animal": "bat", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 46, "animal": "fox", "question": "Does your animal live exclusively in saltwater?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 47, "animal": "elephant", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 48, "animal": "bear", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 49, "animal": "dolphin", "question": "Does it live in a cold climate?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 50, "animal": "bat", "question": "Does it hibernate?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 51, "animal": "dolphin", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 52, "animal": "zebra", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 53, "animal": "ostrich", "question": "Is your animal a mammal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 54, "animal": "termite", "question": "Is it a big cat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 55, "animal": "cheetah", "question": "Is your animal a big cat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 56, "animal": "sparrow", "question": "Is it a land animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 57, "animal": "duck", "question": "Is it a predator?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 58, "animal": "seal", "question": "Does your animal live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 59, "animal": "duck", "question": "Does it have a tail?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 60, "animal": "jaguar", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 61, "animal": "hummingbird", "question": "Does it eat fruit?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 62, "animal": "spider", "question": "Does it have a tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 63, "animal": "peacock", "question": "Does it eat insects?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 64, "animal": "llama", "question": "Is it a domesticated animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 65, "animal": "antelope", "question": "Is it a carnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 66, "animal": "lobster", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 67, "animal": "duck", "question": "Does it have a thick layer of fat or blubber for insulation?", "model_answer": "yes", "verdict": "doubtful", "note": "has subcutaneous fat but insulation is mainly down feathers; no blubber"}
+{"id": 68, "animal": "frog", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 69, "animal": "alligator", "question": "Is your animal a fish?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 70, "animal": "scorpion", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 71, "animal": "pike", "question": "Does it live in water?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 72, "animal": "shark", "question": "Does it primarily eat fruit?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 73, "animal": "cod", "question": "Does your animal live in the ocean?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 74, "animal": "penguin", "question": "Does it live in trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 75, "animal": "heron", "question": "Does it have wings?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 76, "animal": "cricket", "question": "Does it hibernate?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 77, "animal": "antelope", "question": "Does it live in a savanna or grassland habitat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 78, "animal": "heron", "question": "Does it primarily eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 79, "animal": "kangaroo", "question": "Does it have fur?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 80, "animal": "elk", "question": "Does it have a long neck?", "model_answer": "yes", "verdict": "doubtful", "note": "neck only moderately long, not a notable feature"}
+{"id": 81, "animal": "parrot", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 82, "animal": "sheep", "question": "Does it have stripes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 83, "animal": "duck", "question": "Is it a domesticated animal?", "model_answer": "yes", "verdict": "doubtful", "note": "both wild and domestic ducks are familiar"}
+{"id": 84, "animal": "mink", "question": "Does it live in water?", "model_answer": "yes", "verdict": "doubtful", "note": "semiaquatic; hunts in water but dens on land"}
+{"id": 85, "animal": "mouse", "question": "Does your animal have a skeleton?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 86, "animal": "owl", "question": "Does it have large eyes?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 87, "animal": "leopard", "question": "Does it have stripes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 88, "animal": "frog", "question": "Does it hibernate?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 89, "animal": "kangaroo", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 90, "animal": "reindeer", "question": "Does it have a prehensile tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 91, "animal": "fossa", "question": "Does your animal have a backbone?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 92, "animal": "catfish", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "doubtful", "note": "not notably long-tailed; depends on reading of fish tail"}
+{"id": 93, "animal": "sloth", "question": "Does it have a long tongue?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 94, "animal": "whale", "question": "Does your animal live exclusively in saltwater?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 95, "animal": "catfish", "question": "Is your animal black and white in color?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 96, "animal": "bee", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 97, "animal": "chicken", "question": "Does your animal live on a farm?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 98, "animal": "rhino", "question": "Is it a carnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 99, "animal": "leopard", "question": "Does it eat fruit?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 100, "animal": "lion", "question": "Does it have a thick layer of fat or blubber for insulation?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 101, "animal": "swan", "question": "Does it live in a cold climate?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 102, "animal": "squirrel", "question": "Is it a big cat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 103, "animal": "salmon", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 104, "animal": "fox", "question": "Is it a carnivore that lives in cold climates?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 105, "animal": "chicken", "question": "Does it live primarily in trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 106, "animal": "spider", "question": "Does it fly?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 107, "animal": "cobra", "question": "Does it live in Africa?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 108, "animal": "parrot", "question": "Does it live in Asia?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 109, "animal": "penguin", "question": "Does it have sharp claws?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 110, "animal": "pike", "question": "Does it hibernate?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 111, "animal": "cod", "question": "Does it live in the ocean?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 112, "animal": "stork", "question": "Does it have feathers?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 113, "animal": "rat", "question": "Does it live in a group or herd?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 114, "animal": "bat", "question": "Does it have fur or hair?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 115, "animal": "frog", "question": "Is your animal a mammal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 116, "animal": "slug", "question": "Is your animal capable of flight?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 117, "animal": "pig", "question": "Does it have a prehensile tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 118, "animal": "eagle", "question": "Does it live in a cold climate?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 119, "animal": "penguin", "question": "Does your animal live in saltwater?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 120, "animal": "mink", "question": "Does it have fur?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 121, "animal": "ostrich", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 122, "animal": "jaguar", "question": "Is it a feline (a member of the cat family)?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 123, "animal": "frog", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 124, "animal": "gecko", "question": "Does your animal live in saltwater?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 125, "animal": "elephant", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 126, "animal": "eel", "question": "Does it live in the ocean?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 127, "animal": "seal", "question": "Does it live in water?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 128, "animal": "eagle", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "doubtful", "note": "many eagles nest in forest, others in open country/mountains"}
+{"id": 129, "animal": "hummingbird", "question": "Does it live in the desert?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 130, "animal": "vulture", "question": "Is it a domesticated animal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 131, "animal": "raven", "question": "Does it live primarily in trees?", "model_answer": "yes", "verdict": "doubtful", "note": "nests on cliffs as often as trees, forages on ground"}
+{"id": 132, "animal": "cobra", "question": "Is your animal a reptile?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 133, "animal": "cobra", "question": "Does it have a long neck?", "model_answer": "yes", "verdict": "doubtful", "note": "snakes have no distinct neck; hood region arguable"}
+{"id": 134, "animal": "dolphin", "question": "Does it have claws?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 135, "animal": "dolphin", "question": "Does it have a thick layer of fat or blubber for insulation?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 136, "animal": "jaguar", "question": "Does it climb trees?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 137, "animal": "whale", "question": "Does it live in a group or herd?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 138, "animal": "giraffe", "question": "Does it have a prehensile tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 139, "animal": "shark", "question": "Is it a carnivore that lives in cold climates?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 140, "animal": "goose", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 141, "animal": "tiger", "question": "Does your animal lay eggs?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 142, "animal": "crab", "question": "Does it have a prehensile tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 143, "animal": "vulture", "question": "Does it live in trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 144, "animal": "beetle", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 145, "animal": "beaver", "question": "Is your animal a fish?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 146, "animal": "hedgehog", "question": "Does it live in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 147, "animal": "owl", "question": "Does your animal grow in size significantly after hatching?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 148, "animal": "bear", "question": "Does it live in the desert?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 149, "animal": "octopus", "question": "Does it live in the wilderness or forests?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 150, "animal": "penguin", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 151, "animal": "elephant", "question": "Does it have a long snout or trunk?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 152, "animal": "peacock", "question": "Does it have a prehensile tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 153, "animal": "catfish", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 154, "animal": "llama", "question": "Is it a carnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 155, "animal": "rabbit", "question": "Does it eat insects?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 156, "animal": "dolphin", "question": "Does it live in Africa?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 157, "animal": "dragonfly", "question": "Is it a carnivore?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 158, "animal": "crow", "question": "Is it a domesticated animal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 159, "animal": "heron", "question": "Does it live in the desert?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 160, "animal": "beetle", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 161, "animal": "zebra", "question": "Is your animal nocturnal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 162, "animal": "giraffe", "question": "Does it have sharp claws?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 163, "animal": "slug", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 164, "animal": "pig", "question": "Is it a domesticated animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 165, "animal": "tuna", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "doubtful", "note": "crescent tail fin, not notably long"}
+{"id": 166, "animal": "squirrel", "question": "Does it live primarily in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 167, "animal": "chicken", "question": "Does it fly?", "model_answer": "yes", "verdict": "doubtful", "note": "only short fluttering flights; often treated as near-flightless"}
+{"id": 168, "animal": "sloth", "question": "Is it a primate?", "model_answer": "yes", "verdict": "wrong", "note": "sloths are xenarthrans (Pilosa), not primates"}
+{"id": 169, "animal": "ferret", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 170, "animal": "donkey", "question": "Does your animal lay eggs?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 171, "animal": "elephant", "question": "Does it have large eyes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 172, "animal": "cow", "question": "Does your animal grow in size significantly after hatching?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 173, "animal": "flamingo", "question": "Does it have a long neck?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 174, "animal": "swan", "question": "Is it a land animal?", "model_answer": "no", "verdict": "doubtful", "note": "waterfowl; lives on both land and water"}
+{"id": 175, "animal": "genet", "question": "Does your animal live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 176, "animal": "moth", "question": "Does it have a long snout or trunk?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 177, "animal": "salmon", "question": "Does it eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 178, "animal": "zebra", "question": "Is it a carnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 179, "animal": "sloth", "question": "Does it live in trees?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 180, "animal": "jellyfish", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 181, "animal": "rabbit", "question": "Does it live in a tree?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 182, "animal": "chameleon", "question": "Is it a feline (a member of the cat family)?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 183, "animal": "crow", "question": "Does it have claws?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 184, "animal": "wolf", "question": "Does it live in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 185, "animal": "giraffe", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "doubtful", "note": "giraffe tail is actually long (about 1 m plus tuft), though not a striking feature"}
+{"id": 186, "animal": "bat", "question": "Is it a carnivore?", "model_answer": "yes", "verdict": "doubtful", "note": "most bats eat insects, many eat fruit/nectar; 'carnivore' arguable"}
+{"id": 187, "animal": "eagle", "question": "Is your animal a reptile?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 188, "animal": "donkey", "question": "Is it a carnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 189, "animal": "hummingbird", "question": "Does it eat meat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 190, "animal": "slug", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 191, "animal": "octopus", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 192, "animal": "hummingbird", "question": "Does it live in a cold climate?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 193, "animal": "trout", "question": "Does it have large eyes?", "model_answer": "yes", "verdict": "doubtful", "note": "eyes moderate, not notably large"}
+{"id": 194, "animal": "snail", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 195, "animal": "bee", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 196, "animal": "spider", "question": "Does your animal have a skeleton?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 197, "animal": "dragonfly", "question": "Does it live in Asia?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 198, "animal": "ferret", "question": "Is it a domesticated animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 199, "animal": "octopus", "question": "Does your animal have a backbone?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 200, "animal": "bear", "question": "Does it hunt at night?", "model_answer": "yes", "verdict": "doubtful", "note": "bears are mostly diurnal/crepuscular; nocturnal mainly near humans"}
+{"id": 201, "animal": "goat", "question": "Does your animal grow in size significantly after hatching?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 202, "animal": "crow", "question": "Does it eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 203, "animal": "lion", "question": "Does it live in a grassland or savanna habitat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 204, "animal": "beaver", "question": "Does it primarily eat meat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 205, "animal": "cod", "question": "Does it climb trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 206, "animal": "robin", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 207, "animal": "chameleon", "question": "Does it have colorful feathers or is it mostly the same color?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 208, "animal": "rabbit", "question": "Is your animal a big cat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 209, "animal": "seal", "question": "Does it have fur?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 210, "animal": "cod", "question": "Does your animal have fins?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 211, "animal": "butterfly", "question": "Is your animal a carnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 212, "animal": "squirrel", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 213, "animal": "mole", "question": "Is your animal a mammal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 214, "animal": "shark", "question": "Is your animal a fish?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 215, "animal": "hare", "question": "Does it live in a cold climate?", "model_answer": "no", "verdict": "doubtful", "note": "Arctic, mountain and snowshoe hares live in cold climates; others temperate"}
+{"id": 216, "animal": "lion", "question": "Does it have feathers?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 217, "animal": "ostrich", "question": "Is your animal a reptile?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 218, "animal": "hamster", "question": "Does it live in the desert?", "model_answer": "no", "verdict": "doubtful", "note": "wild hamsters come from arid steppe and desert edges"}
+{"id": 219, "animal": "genet", "question": "Does it live in a grassland or savanna habitat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 220, "animal": "fisher", "question": "Does it live in a tree?", "model_answer": "yes", "verdict": "doubtful", "note": "forest mustelid that dens in tree hollows and climbs, but forages mostly on ground"}
+{"id": 221, "animal": "seal", "question": "Does it have sharp claws?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 222, "animal": "sheep", "question": "Is your animal found in Africa?", "model_answer": "no", "verdict": "doubtful", "note": "sheep are widely kept in Africa, though not a characteristically African animal"}
+{"id": 223, "animal": "crab", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 224, "animal": "goose", "question": "Does it have a long neck?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 225, "animal": "gorilla", "question": "Does it live in a tree?", "model_answer": "yes", "verdict": "wrong", "note": "gorillas are mainly ground-dwelling"}
+{"id": 226, "animal": "parrot", "question": "Does it climb trees?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 227, "animal": "leopard", "question": "Does your animal live on a farm?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 228, "animal": "squirrel", "question": "Does your animal have a backbone?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 229, "animal": "owl", "question": "Is your animal found in Africa?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 230, "animal": "reindeer", "question": "Does it eat meat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 231, "animal": "slug", "question": "Does it have a mane or ruff of fur around its neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 232, "animal": "camel", "question": "Is your animal capable of flight?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 233, "animal": "octopus", "question": "Does your animal lay eggs?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 234, "animal": "slug", "question": "Is your animal a carnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 235, "animal": "lion", "question": "Is it a feline (a member of the cat family)?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 236, "animal": "peacock", "question": "Does it hunt during the night?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 237, "animal": "cheetah", "question": "Does your animal live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 238, "animal": "cricket", "question": "Is it a predator?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 239, "animal": "badger", "question": "Is it a carnivore?", "model_answer": "no", "verdict": "doubtful", "note": "member of Carnivora; European badger omnivorous, American badger carnivorous"}
+{"id": 240, "animal": "antelope", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 241, "animal": "hamster", "question": "Does it have fur or hair?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 242, "animal": "lobster", "question": "Does your animal live in the ocean?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 243, "animal": "clam", "question": "Does it live in Africa?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 244, "animal": "termite", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 245, "animal": "shark", "question": "Does it hunt during the night?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 246, "animal": "cheetah", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 247, "animal": "gecko", "question": "Does it climb trees?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 248, "animal": "hawk", "question": "Does it live in a cold climate?", "model_answer": "no", "verdict": "doubtful", "note": "hawks range widely incl. cold regions"}
+{"id": 249, "animal": "salmon", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 250, "animal": "clam", "question": "Does your animal have fins?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 251, "animal": "swan", "question": "Does it have feathers?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 252, "animal": "zebra", "question": "Does it hibernate?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 253, "animal": "giraffe", "question": "Does it have fur?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 254, "animal": "sheep", "question": "Does it have feathers?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 255, "animal": "chameleon", "question": "Is it found mainly in Africa?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 256, "animal": "pig", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 257, "animal": "tiger", "question": "Does it live in the wilderness or forests?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 258, "animal": "cow", "question": "Does it climb trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 259, "animal": "jaguar", "question": "Does it live in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 260, "animal": "squid", "question": "Does it live in a tree?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 261, "animal": "bear", "question": "Does it eat fruit?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 262, "animal": "lion", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 263, "animal": "python", "question": "Does it have feathers?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 264, "animal": "otter", "question": "Does it eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 265, "animal": "cheetah", "question": "Does it have claws?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 266, "animal": "bee", "question": "Does your animal have a backbone?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 267, "animal": "moth", "question": "Is it a land animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 268, "animal": "crow", "question": "Can your animal survive in both saltwater and freshwater?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 269, "animal": "chameleon", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 270, "animal": "salmon", "question": "Can your animal survive in both saltwater and freshwater?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 271, "animal": "eel", "question": "Does it eat insects?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 272, "animal": "scorpion", "question": "Is your animal nocturnal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 273, "animal": "llama", "question": "Does it hunt at night?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 274, "animal": "vulture", "question": "Does it have feathers?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 275, "animal": "cod", "question": "Does your animal lay eggs?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 276, "animal": "frog", "question": "Does it eat insects?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 277, "animal": "ostrich", "question": "Does it have a trunk?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 278, "animal": "hummingbird", "question": "Does it hunt by night?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 279, "animal": "stork", "question": "Does it have a prehensile tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 280, "animal": "falcon", "question": "Is your animal capable of flight?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 281, "animal": "robin", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 282, "animal": "alligator", "question": "Does it have sharp claws?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 283, "animal": "sloth", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "wrong", "note": "sloths have a short stub tail or none"}
+{"id": 284, "animal": "horse", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 285, "animal": "peacock", "question": "Does it primarily eat meat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 286, "animal": "tuna", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 287, "animal": "salmon", "question": "Does it live in a cold climate?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 288, "animal": "salmon", "question": "Is it a carnivore that lives in cold climates?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 289, "animal": "spider", "question": "Does it hunt at night?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 290, "animal": "dragonfly", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 291, "animal": "spider", "question": "Is your animal nocturnal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 292, "animal": "turkey", "question": "Does it have colorful feathers or is it mostly the same color?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 293, "animal": "scorpion", "question": "Does it have claws?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 294, "animal": "catfish", "question": "Does your animal have fins?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 295, "animal": "starfish", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 296, "animal": "beaver", "question": "Does it eat meat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 297, "animal": "wolf", "question": "Does it live in trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 298, "animal": "otter", "question": "Does it hunt by night?", "model_answer": "no", "verdict": "doubtful", "note": "river otters are largely nocturnal/crepuscular; sea and giant otters diurnal"}
+{"id": 299, "animal": "slug", "question": "Does it hibernate?", "model_answer": "yes", "verdict": "doubtful", "note": "slugs become dormant in cold but are often said not to truly hibernate"}
+{"id": 300, "animal": "penguin", "question": "Does it have feathers?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 301, "animal": "beaver", "question": "Does it live in the desert?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 302, "animal": "mole", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 303, "animal": "chameleon", "question": "Does it live in trees?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 304, "animal": "giraffe", "question": "Is your animal black and white in color?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 305, "animal": "gorilla", "question": "Does your animal live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 306, "animal": "stork", "question": "Does it have a long neck?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 307, "animal": "sheep", "question": "Is it a domesticated animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 308, "animal": "shark", "question": "Is it a primate?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 309, "animal": "scorpion", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 310, "animal": "fox", "question": "Does it hunt by night?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 311, "animal": "squid", "question": "Is it a carnivore?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 312, "animal": "shark", "question": "Does it hibernate?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 313, "animal": "catfish", "question": "Does it hunt during the night?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 314, "animal": "fox", "question": "Is it a predator?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 315, "animal": "cod", "question": "Does it live in a grassland or savanna habitat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 316, "animal": "wolf", "question": "Does it have a long snout or trunk?", "model_answer": "no", "verdict": "doubtful", "note": "wolves do have a long muzzle; depends on what 'long snout' is taken to mean"}
+{"id": 317, "animal": "owl", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 318, "animal": "seal", "question": "Is it a predator?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 319, "animal": "pike", "question": "Does it have a long snout or trunk?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 320, "animal": "chicken", "question": "Does it have a shell?", "model_answer": "yes", "verdict": "wrong", "note": "a chicken has no shell (only its egg does)"}
+{"id": 321, "animal": "whale", "question": "Is your animal a carnivore?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 322, "animal": "starfish", "question": "Does your animal live in saltwater?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 323, "animal": "dog", "question": "Is it a carnivore?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 324, "animal": "chameleon", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 325, "animal": "elk", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 326, "animal": "salmon", "question": "Is it a land animal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 327, "animal": "lion", "question": "Does it have a mane or ruff of fur around its neck?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 328, "animal": "cow", "question": "Is it a predator?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 329, "animal": "fossa", "question": "Is your animal a mammal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 330, "animal": "penguin", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 331, "animal": "ostrich", "question": "Does it have a long neck?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 332, "animal": "sparrow", "question": "Does it fly?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 333, "animal": "eel", "question": "Is it a domesticated animal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 334, "animal": "cricket", "question": "Does it have claws?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 335, "animal": "whale", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 336, "animal": "clam", "question": "Does it live in the ocean?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 337, "animal": "pigeon", "question": "Does it live in trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 338, "animal": "snail", "question": "Does it live in Asia?", "model_answer": "no", "verdict": "doubtful", "note": "snails occur worldwide incl. Asia, though not characteristically Asian"}
+{"id": 339, "animal": "moth", "question": "Does it have feathers?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 340, "animal": "butterfly", "question": "Does it live primarily in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 341, "animal": "bee", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "doubtful", "note": "wild bees do live and nest in forests as well as meadows"}
+{"id": 342, "animal": "sloth", "question": "Is it a big cat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 343, "animal": "leopard", "question": "Does it live in trees?", "model_answer": "yes", "verdict": "doubtful", "note": "rests and caches kills in trees but hunts and travels on the ground"}
+{"id": 344, "animal": "dolphin", "question": "Does your animal have fins?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 345, "animal": "dolphin", "question": "Does it live in trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 346, "animal": "peacock", "question": "Does it have sharp claws?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 347, "animal": "dolphin", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 348, "animal": "leopard", "question": "Is it found mainly in Africa?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 349, "animal": "giraffe", "question": "Is it a domesticated animal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 350, "animal": "goat", "question": "Does it have fur?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 351, "animal": "butterfly", "question": "Does it primarily eat fruit?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 352, "animal": "fisher", "question": "Does it have a shell?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 353, "animal": "spider", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 354, "animal": "termite", "question": "Does your animal have a backbone?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 355, "animal": "spider", "question": "Does it climb trees?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 356, "animal": "sloth", "question": "Does it have stripes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 357, "animal": "chicken", "question": "Does it eat meat?", "model_answer": "no", "verdict": "doubtful", "note": "chickens are omnivores; eat insects, worms, small animals"}
+{"id": 358, "animal": "butterfly", "question": "Does it have feathers?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 359, "animal": "ferret", "question": "Does it have a long tongue?", "model_answer": "yes", "verdict": "wrong", "note": "ferret tongue is ordinary, not long"}
+{"id": 360, "animal": "horse", "question": "Does it live in the desert?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 361, "animal": "cow", "question": "Does it have a prehensile tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 362, "animal": "beetle", "question": "Does it climb trees?", "model_answer": "no", "verdict": "doubtful", "note": "many beetles (bark, longhorn, stag) do climb trees"}
+{"id": 363, "animal": "hedgehog", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 364, "animal": "goldfish", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "doubtful", "note": "depends on variety; fancy and comet goldfish have long tails, common ones do not"}
+{"id": 365, "animal": "raven", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 366, "animal": "owl", "question": "Can your animal survive in both saltwater and freshwater?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 367, "animal": "chicken", "question": "Is it a domesticated animal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 368, "animal": "shark", "question": "Does it live in the ocean?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 369, "animal": "scorpion", "question": "Is it a carnivore that lives in cold climates?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 370, "animal": "reindeer", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 371, "animal": "cod", "question": "Is it a carnivore?", "model_answer": "no", "verdict": "wrong", "note": "cod are predatory carnivores (fish, crustaceans)"}
+{"id": 372, "animal": "salmon", "question": "Does it have stripes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 373, "animal": "vulture", "question": "Does it eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 374, "animal": "hedgehog", "question": "Does it hunt by night?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 375, "animal": "pig", "question": "Does it have fur?", "model_answer": "yes", "verdict": "doubtful", "note": "sparse bristly hair rather than fur in domestic pigs"}
+{"id": 376, "animal": "rhino", "question": "Does it have a long tongue?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 377, "animal": "crow", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 378, "animal": "cod", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 379, "animal": "whale", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "doubtful", "note": "broad flukes on a tail stock; 'long' is arguable"}
+{"id": 380, "animal": "hamster", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 381, "animal": "elk", "question": "Does it have wings?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 382, "animal": "turtle", "question": "Does it have a long neck?", "model_answer": "yes", "verdict": "doubtful", "note": "varies by species; many have short-looking necks"}
+{"id": 383, "animal": "giraffe", "question": "Is your animal a mammal?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 384, "animal": "moth", "question": "Does it live in a savanna or grassland habitat?", "model_answer": "no", "verdict": "doubtful", "note": "moths occur in nearly all habitats incl. grassland"}
+{"id": 385, "animal": "parrot", "question": "Does it have a mane or ruff of fur around its neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 386, "animal": "bee", "question": "Is it a domesticated animal?", "model_answer": "no", "verdict": "doubtful", "note": "honeybees are kept and often called domesticated; most bees are wild"}
+{"id": 387, "animal": "shark", "question": "Does your animal live on a farm?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 388, "animal": "peacock", "question": "Does it hunt at night?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 389, "animal": "sparrow", "question": "Does it have stripes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 390, "animal": "kangaroo", "question": "Is it a domesticated animal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 391, "animal": "eel", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 392, "animal": "otter", "question": "Does it live in the wilderness or forests?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 393, "animal": "tuna", "question": "Does your animal grow in size significantly after hatching?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 394, "animal": "llama", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 395, "animal": "pig", "question": "Is it an omnivore?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 396, "animal": "sheep", "question": "Does it live in a savanna or grassland habitat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 397, "animal": "catfish", "question": "Is your animal a carnivore?", "model_answer": "yes", "verdict": "doubtful", "note": "many catfish are omnivorous bottom feeders; large species are predators"}
+{"id": 398, "animal": "shrimp", "question": "Does it have a prehensile tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 399, "animal": "penguin", "question": "Does it live in a cold climate?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 400, "animal": "chameleon", "question": "Does it live in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 401, "animal": "raccoon", "question": "Does it have stripes?", "model_answer": "no", "verdict": "doubtful", "note": "ringed/striped tail and facial mask"}
+{"id": 402, "animal": "coyote", "question": "Is it a feline (a member of the cat family)?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 403, "animal": "hare", "question": "Does it live in the desert?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 404, "animal": "oyster", "question": "Does it have a tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 405, "animal": "hawk", "question": "Does it eat insects?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 406, "animal": "ferret", "question": "Does it eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 407, "animal": "trout", "question": "Is it a land animal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 408, "animal": "shark", "question": "Does it live in a group or herd?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 409, "animal": "rhino", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 410, "animal": "squid", "question": "Does it have colorful feathers or is it mostly the same color?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 411, "animal": "spider", "question": "Does your animal live exclusively in saltwater?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 412, "animal": "squid", "question": "Does it live in trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 413, "animal": "trout", "question": "Is your animal a fish?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 414, "animal": "chameleon", "question": "Is it a predator?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 415, "animal": "crow", "question": "Is it a predator?", "model_answer": "yes", "verdict": "doubtful", "note": "omnivorous scavenger that also takes eggs, nestlings, small animals"}
+{"id": 416, "animal": "termite", "question": "Does it eat meat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 417, "animal": "spider", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 418, "animal": "cheetah", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 419, "animal": "swan", "question": "Is your animal black and white in color?", "model_answer": "yes", "verdict": "wrong", "note": "typical swans are all white (or all black), not black-and-white patterned"}
+{"id": 420, "animal": "raven", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "doubtful", "note": "medium-long wedge tail; 'long' is arguable"}
+{"id": 421, "animal": "raven", "question": "Does it live primarily in the trees?", "model_answer": "yes", "verdict": "doubtful", "note": "nests on cliffs as often as trees, forages on ground"}
+{"id": 422, "animal": "moth", "question": "Does it have a thick layer of fat or blubber for insulation?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 423, "animal": "owl", "question": "Does it have claws?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 424, "animal": "stork", "question": "Is your animal found in Africa?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 425, "animal": "owl", "question": "Does it live primarily in the trees?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 426, "animal": "pigeon", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 427, "animal": "seal", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 428, "animal": "peacock", "question": "Does it have feathers?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 429, "animal": "starfish", "question": "Does it live in water?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 430, "animal": "cod", "question": "Is it a big cat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 431, "animal": "antelope", "question": "Does it fly?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 432, "animal": "pike", "question": "Is your animal a fish?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 433, "animal": "squid", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 434, "animal": "cheetah", "question": "Does it have a trunk?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 435, "animal": "goat", "question": "Does it primarily eat meat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 436, "animal": "frog", "question": "Does it have a long neck?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 437, "animal": "whale", "question": "Does it live in the ocean?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 438, "animal": "hare", "question": "Is it an omnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 439, "animal": "cow", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 440, "animal": "snail", "question": "Does your animal live on a farm?", "model_answer": "yes", "verdict": "doubtful", "note": "occurs on farms as a pest and is sometimes farmed, but not a farm animal in the usual sense"}
+{"id": 441, "animal": "swan", "question": "Is your animal a mammal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 442, "animal": "penguin", "question": "Is it found mainly in Africa?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 443, "animal": "crab", "question": "Does it live in the ocean?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 444, "animal": "hawk", "question": "Does it have fur or hair?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 445, "animal": "beetle", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 446, "animal": "oyster", "question": "Does it have sharp claws?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 447, "animal": "butterfly", "question": "Is your animal capable of flight?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 448, "animal": "whale", "question": "Does it have claws?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 449, "animal": "scorpion", "question": "Does it have a long tail?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 450, "animal": "bee", "question": "Does it have wings?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 451, "animal": "sheep", "question": "Does it have sharp claws?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 452, "animal": "squirrel", "question": "Does your animal live in saltwater?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 453, "animal": "turtle", "question": "Does it have a shell?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 454, "animal": "reindeer", "question": "Does it live in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 455, "animal": "crow", "question": "Is your animal nocturnal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 456, "animal": "lion", "question": "Does your animal have a skeleton?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 457, "animal": "termite", "question": "Does it have sharp claws?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 458, "animal": "swan", "question": "Does your animal have a backbone?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 459, "animal": "dolphin", "question": "Does it eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 460, "animal": "clam", "question": "Does it have large eyes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 461, "animal": "turtle", "question": "Can your animal survive in both saltwater and freshwater?", "model_answer": "yes", "verdict": "doubtful", "note": "sea turtles are marine, pond turtles freshwater; few species tolerate both"}
+{"id": 462, "animal": "catfish", "question": "Does your animal live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 463, "animal": "leopard", "question": "Does it eat insects?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 464, "animal": "sloth", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 465, "animal": "dragonfly", "question": "Does your animal have a backbone?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 466, "animal": "rabbit", "question": "Does it live in a savanna or grassland habitat?", "model_answer": "no", "verdict": "doubtful", "note": "rabbits commonly live in meadows and grassland"}
+{"id": 467, "animal": "sparrow", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 468, "animal": "raven", "question": "Does it live in a forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 469, "animal": "donkey", "question": "Is your animal a big cat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 470, "animal": "bat", "question": "Does it live in the ocean?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 471, "animal": "bat", "question": "Does your animal have fins?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 472, "animal": "vulture", "question": "Does it primarily eat meat?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 473, "animal": "whale", "question": "Does your animal live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 474, "animal": "whale", "question": "Is it a land animal?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 475, "animal": "flamingo", "question": "Is it a carnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 476, "animal": "mink", "question": "Does it have stripes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 477, "animal": "chameleon", "question": "Is it a carnivore?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 478, "animal": "pig", "question": "Does it live in Asia?", "model_answer": "no", "verdict": "doubtful", "note": "pigs are abundant in Asia (wild boar native, huge domestic numbers), though worldwide"}
+{"id": 479, "animal": "elk", "question": "Does it have a mane or ruff of fur around its neck?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 480, "animal": "fisher", "question": "Does it live in trees?", "model_answer": "yes", "verdict": "doubtful", "note": "forest mustelid that dens in tree hollows and climbs, but forages mostly on ground"}
+{"id": 481, "animal": "catfish", "question": "Does it have a long tongue?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 482, "animal": "chameleon", "question": "Does it have stripes?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 483, "animal": "parrot", "question": "Does it have a tail?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 484, "animal": "cow", "question": "Is it an omnivore?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 485, "animal": "ant", "question": "Does it live in water?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 486, "animal": "camel", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 487, "animal": "clam", "question": "Does it have a long tail?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 488, "animal": "goldfish", "question": "Does it hunt during the night?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 489, "animal": "parrot", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 490, "animal": "otter", "question": "Is it an omnivore?", "model_answer": "yes", "verdict": "wrong", "note": "otters are carnivores (fish, crustaceans, other animal prey)"}
+{"id": 491, "animal": "penguin", "question": "Is your animal black and white in color?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 492, "animal": "chicken", "question": "Does it live in the forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 493, "animal": "snail", "question": "Does your animal have a skeleton?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 494, "animal": "flamingo", "question": "Is it a predator?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 495, "animal": "fox", "question": "Does it live in the forest?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 496, "animal": "trout", "question": "Does it have fur?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 497, "animal": "leopard", "question": "Does it live primarily in trees?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 498, "animal": "gorilla", "question": "Does it live in a grassland or savanna habitat?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 499, "animal": "gecko", "question": "Is your animal a reptile?", "model_answer": "yes", "verdict": "right", "note": ""}
+{"id": 500, "animal": "crab", "question": "Does it have feathers?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 501, "animal": "zebra", "question": "Does it live in a forest?", "model_answer": "no", "verdict": "right", "note": ""}
+{"id": 502, "animal": "lion", "question": "Does it live primarily in the trees?", "model_answer": "no", "verdict": "right", "note": ""}

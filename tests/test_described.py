@@ -80,3 +80,11 @@ def test_same_start_spots_a_game_whose_first_ten_turns_differ_from_the_saved_one
     assert same_start([dict(animal="lion", asked=["a?", "b?", "c?"], said=["Ready.", "No.", "No.", "Yes."])], saved) == ["lion"]
     assert same_start([dict(animal="lion", asked=["b?", "a?", "c?"], said=["Ready.", "Yes.", "No.", "Yes."])], saved) == ["lion"]
 
+
+
+def test_the_list_of_descriptions_that_settle_a_question_is_the_one_fixed_before_the_vector_run():
+    from tq.described import DESCRIBED, QUESTIONS, SETTLED, settles
+    assert set(SETTLED) == set(QUESTIONS) and all(a in DESCRIBED for names in SETTLED.values() for a in names)
+    assert all(len(names) == len(set(names)) for names in SETTLED.values())
+    assert sum(len(names) for names in SETTLED.values()) == 80  # of the 400 animal-question cells
+    assert settles("bat", "Can it fly?") and settles("owl", "Is it a mammal?") and not settles("cheetah", "Can it fly?")

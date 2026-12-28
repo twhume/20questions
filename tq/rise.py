@@ -176,3 +176,33 @@ def after_ruling_out(risen, fits, r, k):
     was, now = np.asarray(risen[r - 1], float), np.asarray(risen[r + k], float)
     return {name: (float(np.log(now[m]).mean()), float(np.log(now[m] / was[m]).mean()), float((now[m] >= was[m]).mean()))
             for name, m in groups.items()}
+
+
+def saved_real(batches=("full", "full2")):
+    """The main games as played, with what s110 `--real` saved about them: `.games`; `.animals` (the 114);
+    `.facts[question][animal]`, the model's own answers; and `.place(g, t)`, every animal's best place in the band at
+    the pause after answer t (0: before the first question)."""
+    from types import SimpleNamespace
+    from tq import store
+    d, games, rows, home, by_animal = store.RESULTS / "rise", [], {}, {}, {}
+    for b in batches:
+        mine = load(b)
+        rows.update({r["id"]: r for r in store.read(d / f"s110_read_{b}_real.jsonl")})
+        games += mine
+        for g in mine:
+            home[g["id"]] = d / f"s110_read_{b}_real"
+        for r in store.read(d / f"s110_facts_{b}_real.jsonl"):
+            by_animal.setdefault(r["animal"], {}).update(r["questions"])
+    u = np.load(home[games[0]["id"]] / "usual.npz")
+    animals, layers = [str(a) for a in u["animals"]], [int(n) for n in u["layers"]]
+    assert set(by_animal) == set(animals), "s110 hasn't finished the facts"
+
+    class Facts(dict):
+        def __missing__(self, question):
+            self[question] = {a: by_animal[a][question]["answer"] for a in animals}
+            return self[question]
+
+    def place(g, t):
+        pos = np.load(home[g["id"]] / f"{g['id']}.npz")["pos"]
+        return best(pos, layers)[rows[g["id"]]["at"][f"{t}|real"]]
+    return SimpleNamespace(games=games, animals=animals, layers=layers, facts=Facts(), place=place)

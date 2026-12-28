@@ -84,3 +84,50 @@ These came from scratch code. Each needs a proper script before it appears in th
 - Figures renumbered 2026-12-21 at the user's word: Figure 4 is now the 12B's version of Figure 1 (new), Figure 5 the 12B's turn-by-turn chart (was Figure 4), Figure 6 the 12B's version of Figure 3 (new). The 12B's charts carry the 27B's lines dotted, without ranges, read from `s50_summary_lines.json` and `s111_full_full2_real_lines.json`, which the 27B's runs of the same scripts save. No number in the text changed; every `.md` table regenerates unchanged. Section 4.5's three ways are a table again, in the user's wording.
 - Related work, the J-lens authors' own intervention (sentence added by Claude 2026-12-21 at the user's word): checked the same day against the article's text by a fresh agent. Quoted there: "the model is instructed to think of an item from a specified category (e.g. a language, a country, an animal; fourteen categories in total) and then to name it in a single word"; "At all token positions, we swap the lens vector of the model's spontaneously chosen item with that of a different item from the same category"; "Applying the swap reliably shifts the implanted concept toward the top of the model's output distribution"; "By default, we report results on Claude Sonnet 4.5". No Gemma or open-model intervention found. The agent read about 60% of the article word for word, about 35% as a summary, and not the last 5%; the paper's sentence says "on Claude models", not "only".
 - Seven wording changes drafted by Claude 2026-12-21 at the user's word ("Draft the seven"), for the user to review. New figures in the text: the 12B's final animal against the other fitting animals in the same game, 1.95 (1.42 to 2.64) after turn 1, 116 games, range above 1 at turns 1 to 7 (`results/12b/rise/s111_full_full2_real.md`, column "The final animal against the others that fit, same game": 1.95, 1.56, 1.33, 1.82, 1.60, 2.12, 1.57 with lower ends 1.42, 1.21, 1.08, 1.29, 1.20, 1.53, 1.10; turn 8 is 0.91 to 2.14). The abstract's counts 52 of 84 and 42 of 61 are from 4.1 and 4.4. "The rise measure did not pass": `s111_described.md` for each size prints FAILED against the 70% mark (138 of 200; 103 of 200). "Typical rise" as a geometric mean within a game then across games: `rise.typical` and `collect` in `s111_rise_show.py`. "Final animal": `game.play` (accepted guess, else `REVEAL` after 20 questions) and `rules.parse_asker` (a plain "Is it a X?" naming a listed animal is a guess). The turn-10 explanation (game words crowding out animals) was removed: it had no script behind it.
+
+## Appendix D: the attempts to intervene (added 2026-12-27)
+
+*The percentages flipped in Table D1 are averages over games, as the score is, except where a count is given. Every figure below was rescored from the saved replies with `swap.control_score` (tq/swap.py), and recounted on 27 December by a fresh agent with its own code. Files are in `results/swap/` unless a folder is given; "key" is the field of each row that holds the method's replies. Scripts: `scripts/s120_swap.py` (runs), `scripts/s121_swap_show.py` (tables), `scripts/s130_feat.py` (dictionary features). Kind: causal for the intervention tested, in the 27B, on the first word of one reply.*
+
+| Figure in the paper | Where | Source (file: key) |
+|---|---|---|
+| J-lens swap at 8 times: 9% and 2% flipped; 6.7 (2.8 to 11.1) | Table D1 | `s120_stronger_practice.jsonl`: `s8` (described games, practice animals; 179 trials) |
+| Whole state replaced: 41% and 10%, 30.8 (22.5 to 39.5); 40% and 5%, 35.4 (28.1 to 43.0) | Table D1 | `s120_patch_real_practice.jsonl`: `tail`; `s120_patch_real_test.jsonl`: `tail` (games 140 to 159) |
+| J++ direction: 48% and 8%, 40.4 (33.0 to 48.0); 39% and 10%, 29.0 (20.8 to 37.6) | Table D1 | `s120_put_mid_practice.jsonl`: `put_4`; `s120_put_real_test.jsonl`: `put_4` (games 120 to 139) |
+| Many-contexts vectors: 42.8 (34.7 to 50.9); 46.4 (35.5 to 57.2); 48.4 (39.3 to 57.2); 239 and 26 of 455 | Table D1 | `s120_put_more_ctx_practice.jsonl`: `ctx_4`; `s120_put_more_fresh_fresh.jsonl`: `ctx_4` (games 181 to 203); `s120_put_more_wide40_next.jsonl`: `wide_4` (games 204 to 226) |
+| One dictionary feature per attribute at 4 times: 27 and 1 of 42; 60.3 (44.8 to 74.1); 29 games | Table D1 | `results/feat/s130_attr_games_more.jsonl`: `w16_all` |
+| 12 of 166 trials dropped on the practice games | Method | 166 rows, 154 kept, in any practice file above (e.g. `s120_put_more_ctx_practice.jsonl`) |
+| Published concept vectors, best setting: 30% and 18%; 11.4 (1.2 to 22.9) | Table D1 | `s120_steer_many_practice.jsonl`: `L28s4` (the highest of the settings in `s120_steer_practice.jsonl`, `s120_steer_real_practice.jsonl`, `s120_steer_layers_practice.jsonl` and this file) |
+| Trained vectors: 67% and 16%; 51.3 (42.3 to 60.9); read 19% and 24% | Table D1 | `s120_steer_trained_practice.jsonl`: `trained`; `s120_read_trained_practice.jsonl`, `s120_read_trained_test.jsonl` |
+| Fact vectors: 10% and 6%; 4.5 (-1.4 to 10.3) | Table D1 | `s120_steer_facts_practice.jsonl`: `carry_8` (the higher of its two settings) |
+| One dictionary feature per animal: 1% and 1%, 0.0 (-1.7 to 1.7); 0% and 0%, 0.0 (0.0 to 0.0) | Table D1 | `results/feat/s130_swap.jsonl`: `f31_1`, `f40_1` |
+| Whole state cut down towards one vector per animal: -1 to +4 | Results 1 | `s120_patch_vec_practice.jsonl`, `s120_patch_base_practice.jsonl` |
+| Allowed 184 of 313 (59%); ruled out 50 of 130 (38%) | Results 2 | [s121_open.md](../results/swap/s121_open.md), from the three many-contexts files above |
+| Features against vectors on the same trials: 27 against 25 of 42; 10.4 points at natural size | Results 2 | `results/feat/s130_attr_games_more.jsonl` beside the many-contexts files; `results/feat/s130_attr_swap.jsonl`: `a16_1`, saved-No trials only |
+| Many-contexts vectors read 99% at layers 24 to 55 and 9.5% at layers 8 to 23 | Results 3 | `s120_ctx_read_practice.jsonl` (practice half only) |
+| One feature per animal: read 59% and 55% | Results 3 | `results/feat/s130_read.jsonl` |
+| Whole state at the reply's first token, layers 34 and 40: 38.5 (32.9 to 43.8) and 45.8 (40.3 to 51.3) | Results 3 | `s120_ask_practice.jsonl`: `same_L34`, `same_L40` |
+| The 74 other animals: 32.7 (24.2 to 41.4) | Limitations | `s120_put_more_wide_next.jsonl`: `wide_4` |
+
+- Caveats that travel with these: one model; the first word of one reply; 40 animals unless stated; most methods were designed after seeing the one before; the feature result is at 4 times natural size, from No to Yes only, on games already read.
+- "One possible explanation, which we did not test" (Results 3; sentence added by Claude 2026-12-27 at the user's word, "Add it, marked untested") is a conjecture, not a finding.
+- The Gemma Scope 2 reference is to Google DeepMind's release post (checked by web search 2026-12-27; no separate paper with named authors was found).
+
+## Section 4.1: callback to Luo et al. (added 2026-12-27)
+
+- "This is consistent with Luo et al. (2026) ... we did not count changes between turns." A comparison in words, added by Claude at the user's word. It carries no number of ours: how often the directly-named animal changed between turns was not counted. The replies that would allow the count are saved with the main games.
+
+## Reference check (2026-12-27)
+
+- All 10 references read from their own pages: titles, authors in order, years and identifiers match. The Shanahan quotation matches the arXiv PDF word for word.
+- Luo et al. "94% to 100%": Table 1, column "Once D.R." (94.12 to 100.00 across models and both games). The column is not defined in the text read; "changed once or more" is our reading. Supporting sentence, their introduction: "most models exhibiting goal drift in 100% of dialogues".
+- Baldelli et al. "2% to 26%": the "Vanilla LLM" row of the self-consistency table (2, 12, 4, 12, 2, 26, 12, 14), seen through the fetch tool's summary on this date, identical in v1 and v3.- 22:26: the related-work sentence now says "drifted in 94% to 100% of dialogues, depending on the model (their "Once Drift Rate")", which claims no more than the column shows.
+
+## Appendix D corrections after the last review (2026-12-27, 22:41)
+
+- Table D1, J++ direction, practice, real copy flipped: 49% (`results/swap/s120_put_mid_practice.jsonl`:`put_4`, real 48.51).
+- Kept trials: 154 of 166 in most practice runs; 166 of 166 in `s120_steer_trained_practice.jsonl`:`trained` and `s120_ask_practice.jsonl`:`same_L34`, `same_L40`.
+- 184 of 313 (allowed) + 50 of 130 (ruled out) + 5 of 12 (no listed animal fitted) = 239 of 455.
+- The layer 34 and 40 replacement is made at the last token of the prompt (`scripts/s120_swap.py` header, "Where").
+- "in the same layers": many-contexts vectors steer when added at layers 8 to 23 (Table D1) and read 99% at layers 24 to 55, 9.5% at layers 8 to 23.
+

@@ -163,6 +163,7 @@ def dotted_note(ax, where="upper left"):
 
 STEPS, RULED, AFTER = range(-2, 7), range(3, 13), 4
 SIDES = {"out": "Animals the answer ruled out", "fit": "Animals in the same game that still fit"}
+LINES_OUT = {"out": "Ruled out by\nthe answer", "fit": "Still fit after\nthe answer"}  # the chart's line labels, both panels
 
 
 def ruled_out(facts):
@@ -243,7 +244,7 @@ def ruled_out(facts):
         mine["level"][name] = dict(zip(drawn, m.tolist()))
         a.fill_between(drawn, lo, hi, color=COLOUR[name], alpha=0.15, linewidth=0)
         a.plot(drawn, m, color=COLOUR[name], linewidth=2, marker="o", markersize=3.5)
-        a.annotate(label.replace(" that still fit", "\nthat still fit"), (drawn[-1], m[-1]), xytext=(8, 0), textcoords="offset points",
+        a.annotate(LINES_OUT[name], (drawn[-1], m[-1]), xytext=(8, 0), textcoords="offset points",
                    va="center", color=COLOUR[name], fontsize=9)
         after = [k for k in drawn if k >= 0]
         m, lo, hi = 100 * np.array([boot(k, name, 2) for k in after]).T
@@ -253,7 +254,7 @@ def ruled_out(facts):
             dotted(b, theirs["share"][name], COLOUR[name])
         b.fill_between(after, lo, hi, color=COLOUR[name], alpha=0.15, linewidth=0)
         b.plot(after, m, color=COLOUR[name], linewidth=2, marker="o", markersize=3.5)
-        b.annotate("ruled out" if name == "out" else "still fit", (after[-1], m[-1]), xytext=(8, 0), textcoords="offset points", va="center",
+        b.annotate(LINES_OUT[name], (after[-1], m[-1]), xytext=(8, 0), textcoords="offset points", va="center",
                    color=COLOUR[name], fontsize=9)
     a.set_yscale("log")
     a.set_ylim(1, 100)  # the same for every model size, so their charts can be laid side by side
@@ -261,19 +262,20 @@ def ruled_out(facts):
     a.set_yticks([], minor=True)
     a.axhline(1, color=SOFT, linewidth=1, zorder=1)
     a.axvline(0, color=SOFT, linewidth=1, linestyle=(0, (3, 3)), zorder=1)
-    a.annotate("the answer that\nrules it out", (0, 0.02), xycoords=("data", "axes fraction"), xytext=(5, 0), textcoords="offset points",
+    a.annotate("the ruling-out\nanswer", (0, 0.02), xycoords=("data", "axes fraction"), xytext=(5, 0), textcoords="offset points",
                color=SOFT, fontsize=8, va="bottom")
     a.set_xlim(drawn[0] - 0.3, drawn[-1] + 4.2)
-    a.set_ylabel("Times risen since the start (1 = no change)", color=SOFT, fontsize=9)
-    a.set_title(f"{LABEL}: average effect on an animal term\nof being ruled out ({len(games)} games)", loc="left", color=INK, fontsize=10)
+    a.set_ylabel("Prominence: times risen since\nthe start of the game (1 = no change)", color=SOFT, fontsize=9)
+    a.set_title(f"{LABEL}: effect of being ruled out, or still fitting,\non animal prominence ({len(games)} games)", loc="left", color=INK, fontsize=10)
     b.set_ylim(0, 100)
     b.set_xlim(-0.3, drawn[-1] + 1.6)
-    b.set_ylabel("% of the group's animals", color=SOFT, fontsize=9)
+    b.set_ylabel("% of animals at or above their\nlevel just before the answer", color=SOFT, fontsize=9)
     b.axhline(0, color=SOFT, linewidth=1, zorder=1)
-    b.set_title(f"{LABEL}: share of animals relative\nto their level before answer ({len(games)} games)", loc="left", color=INK, fontsize=10)
+    b.set_title(f"{LABEL}: share of animals no lower than before\nthe answer, ruled out or still fitting ({len(games)} games)", loc="left", color=INK, fontsize=10)
+    a.set_xlabel("Turns before and after the answer (0 = right after it)", color=SOFT, fontsize=9)
+    b.set_xlabel("Turns after the answer (0 = right after it)", color=SOFT, fontsize=9)
     for ax in (a, b):
         ax.set_xticks([k for k in drawn if k >= ax.get_xlim()[0]])
-        ax.set_xlabel("Turns since the answer that ruled the animal out", color=SOFT, fontsize=9)
         ax.tick_params(colors=SOFT, length=0)
         for side in ax.spines.values():
             side.set_visible(False)

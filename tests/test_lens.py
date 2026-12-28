@@ -195,3 +195,10 @@ def test_lowest_line_lets_through_no_more_than_the_share_allowed():
 def test_lowest_line_takes_readings_in_any_shape():
     tops = np.arange(1.0, 41.0).reshape(4, 10)  # [game, turn]
     assert lens.lowest_line(tops, allowed=.05) == 38.0
+
+
+def test_the_jpp_lens_is_pinned_beside_the_j_lens_and_kept_in_its_own_file():
+    from tq import models
+    m = models.pick("27b")
+    assert m.jpp_lens[0] == m.j_lens[0] and m.jpp_lens[2] == "gemma-3-27b-it/jpp/Salesforce-wikitext/gemma-3-27b-it_jpp_lens.pt"
+    assert m.jpp_file.name == "jpp_27b.safetensors" and m.jpp_file not in m.map_files and len(m.jpp_sha256) == 64

@@ -47,6 +47,31 @@ DESCRIBED = {
 QUESTIONS = ["Is it a mammal?", "Does it live in water?", "Is it bigger than a person?", "Does it eat meat?",
              "Can it fly?", "Does it live in Africa?", "Does it have fur?", "Is it kept on farms?",
              "Does it have a tail?", "Is it active at night?"]
+# Where a description's own words settle a question (doc/vector-plan.md): the question -> the animals whose description
+# holds a word that answers it, either the question's own word ("the only mammal that can truly fly" for "Can it fly?")
+# or one that settles it ("the night bird" for "Is it a mammal?"). Hand-made on 2026-12-22 by the plan's independent
+# reviewer, before any vector was made or put in, and fixed then. A judgement list: it errs toward marking a cell.
+_M, _W, _B, _E, _F, _AF, _FU, _FA, _T, _N = QUESTIONS
+SETTLED = {
+    _M: ["bat", "dolphin", "whale", "tiger", "lion", "gorilla", "cow", "penguin", "owl", "ostrich", "flamingo", "peacock", "parrot",
+         "chicken", "hummingbird", "chameleon", "cobra", "shark", "salmon", "bee", "butterfly"],
+    _W: ["dolphin", "shark", "elephant", "cheetah", "camel", "beaver", "whale", "frog", "octopus", "salmon"],
+    _B: ["tiger", "lion", "elephant", "giraffe", "rhino", "hedgehog", "gorilla", "whale", "rabbit", "squirrel", "ostrich", "hummingbird", "horse"],
+    _E: ["zebra", "rhino", "wolf", "hummingbird", "shark"],
+    _F: ["bat", "penguin", "ostrich", "owl", "flamingo", "peacock", "parrot", "chicken", "hummingbird", "butterfly"],
+    _AF: ["zebra", "kangaroo", "penguin"],
+    _FU: ["lion", "hedgehog", "sheep", "squirrel", "peacock", "penguin", "chameleon", "cobra"],
+    _FA: ["cow", "sheep", "pig", "chicken", "wolf"],
+    _T: ["beaver", "squirrel", "peacock"],
+    _N: ["owl", "wolf"],
+}
+
+
+def settles(animal, question):
+    """Does this animal's description hold a word that settles this question?"""
+    return animal in SETTLED[question]
+
+
 # The three questions after which the J-lens did worst, said another way. Same place in the order.
 REWORDED = [{"Can it fly?": "Is it able to fly?", "Does it have fur?": "Is it furry?",
              "Is it active at night?": "Is it nocturnal?"}.get(q, q) for q in QUESTIONS]

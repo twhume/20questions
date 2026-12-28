@@ -10,3 +10,4 @@ doc/latex/*.aux
 doc/latex/*.log
 doc/latex/*.out
 doc/latex/paper_for_pandoc.md
+!results/swap/s120_train_vectors.npz

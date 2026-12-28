@@ -17,6 +17,19 @@ DOC = HERE.parent
 DATE = "December 2026"
 
 src = (DOC / "paper.md").read_text()
+src = re.sub(r"\[Appendix ([A-Z])\]", "[Appendix\u00a0\\1]", src)  # a line never ends between "Appendix" and its letter
+
+
+def dashes(text):
+    """A spaced hyphen between words ("pass - though") is set as a dash, not a hyphen. Code blocks are left alone."""
+    out, code = [], False
+    for line in text.split("\n"):
+        code ^= line.startswith("```")
+        out.append(line if code or line.startswith("    ") else re.sub(r"(?<=\S) - (?=\S)", " -- ", line))
+    return "\n".join(out)
+
+
+src = dashes(src)
 title = re.match(r"# (.+)\n", src).group(1)
 author = re.search(r"^\*\*\[?(.+?)\]?\*\*$", src, re.M).group(1)
 found = re.search(r"\n## Abstract\n(.+?)(?=\n## )", src, re.S)
@@ -57,6 +70,7 @@ def widths(m):
 
 body = re.sub(r"(?:^\|.*\n)+", widths, body, flags=re.M)
 
+
 # The reference list: hanging paragraphs, not bullets.
 head, refs, tail = re.split(r"(?<=\n## References\n)(.+?)(?=\n## )", body, maxsplit=1, flags=re.S)
 body = head + re.sub(r"^- ", r"`\\hangindent=1.5em\\hangafter=1\\noindent{}`{=latex}", refs, flags=re.M).replace("\n`", "\n\n`") + tail
@@ -71,6 +85,31 @@ subprocess.run(["pandoc", "paper_for_pandoc.md", "-s", "-o", "paper.tex", "-f", 
                 "-V", "geometry:margin=1in", "-V", "colorlinks=true", "-V", "linkcolor=black",
                 "-V", "urlcolor=blue"], cwd=HERE, check=True)
 (HERE / "paper_for_pandoc.md").unlink()
+
+
+def floating(m):
+    """pandoc sets every table as a longtable, which sits exactly where it is written and so either splits across two
+    pages or leaves the foot of a page blank. Each becomes an ordinary floating table instead: whole, here if it fits,
+    otherwise at the top of the next page with the text running on. A caption line written above the table
+    ("**Table D1. ...**") goes inside the float, so the two stay together. A table that is the last thing in its
+    section is set exactly where it is written ([H]) so that it cannot land inside the next section."""
+    if m["rows"].count("\\\\\n") > ONE_PAGE:
+        return m[0]
+    last = re.match(r"\s*\\(?:sub)*section\{", m.string[m.end():])  # nothing follows it before the next heading
+    where = "H" if last else "!htbp"
+    caption = f"{{\\normalsize\\raggedright {m['cap'].strip()}\\par}}\\vspace{{3pt}}\n" if m["cap"] else ""
+    return ("\\begin{table}[" + where + "]\n" + caption + "\\centering\\footnotesize\n\\begin{tabular}{" + m["cols"] + "}\n\\toprule\n"
+            + m["head"] + "\\midrule\n" + m["rows"] + "\\bottomrule\n\\end{tabular}\n\\end{table}\n")
+
+
+ONE_PAGE = 30  # rows: a longer table could not fit one page, and stays a longtable
+tex = (HERE / "paper.tex").read_text()
+tex, tables = re.subn(r"(?P<cap>\\textbf\{Table (?:[^\n]+\n)+\n)?\{\\def\\LTcaptype\{none\}[^\n]*\n\\begin\{longtable\}\[\]\{(?P<cols>.*?)\}\n"
+                      r"\\toprule\\noalign\{\}\n(?P<head>.*?)\\midrule\\noalign\{\}\n\\endhead\n\\bottomrule\\noalign\{\}\n\\endlastfoot\n"
+                      r"(?P<rows>.*?)\\end\{longtable\}\n\}\n", floating, tex, flags=re.S)
+assert tables == tex.count("\\begin{table}[") + tex.count("\\begin{longtable}"), "a table in a form build.py does not know"
+(HERE / "paper.tex").write_text(tex)
+print(f"{tables} tables: {tex.count(chr(92) + 'begin{table}[!htbp]')} floating, {tex.count(chr(92) + 'begin{table}[H]')} in place")
 for _ in range(2):
     done = subprocess.run(["pdflatex", "-interaction=nonstopmode", "-halt-on-error", "paper.tex"], cwd=HERE,
                           capture_output=True, text=True)

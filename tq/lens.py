@@ -15,9 +15,10 @@ LAYERS = range(20, 47)  # the middle of the 27B's 62, so neither tool is just re
 J_LENS, J_SHA256 = models.CHOSEN.j_lens, models.CHOSEN.j_sha256  # the published file, pinned in tq/models.py
 
 
-def load_maps():
-    """{layer: map} for the chosen model, from the files s70 wrote."""
-    return {int(n): J for f in models.CHOSEN.map_files for n, J in mx.load(str(f)).items()}
+def load_maps(which="jlens"):
+    """{layer: map} for the chosen model, from the files s70 wrote. `which`: jlens, or jpp for the J++ lens."""
+    files = models.CHOSEN.map_files if which == "jlens" else (models.CHOSEN.jpp_file,)
+    return {int(n): J for f in files for n, J in mx.load(str(f)).items()}
 
 
 class _PlainData(pickle.Unpickler):
@@ -65,6 +66,18 @@ def ids(llm, animals):
         t = llm.tok.encode(" " + a, add_special_tokens=False)
         assert len(t) == 1, f"{a} is {len(t)} tokens"
         out[a] = t[0]
+    return out
+
+
+def forms(llm, word, plural):
+    """The single-token spellings of a name, as token numbers: with and without a leading space, lower case and
+    capitalised, the singular and then the plural. The first is `ids`'s (" lion")."""
+    out = []
+    for w in (word.lower(), plural.lower()):
+        for text in (" " + w, w, " " + w.capitalize(), w.capitalize()):
+            t = llm.tok.encode(text, add_special_tokens=False)
+            if len(t) == 1 and t[0] not in out:
+                out.append(t[0])
     return out
 
 
@@ -132,13 +145,17 @@ def scores(llm, h, ids, J=None):
     return dict(zip(ids, out))
 
 
-def word_scores(llm, h, tokens, J=None):
-    """[state, word]: scores for a few words only, which is much faster than the whole vocabulary."""
+def word_rows(llm, tokens):
+    """[word, size]: the row of the model's last step (state -> next-word scores) for each of a few words."""
     m = _inner(llm)
     out, t = m.model.embed_tokens if m.tie_word_embeddings else m.lm_head, mx.array(tokens)
-    rows = (mx.dequantize(out.weight[t], out.scales[t], out.biases[t], out.group_size, out.bits)
+    return (mx.dequantize(out.weight[t], out.scales[t], out.biases[t], out.group_size, out.bits)
             if hasattr(out, "scales") else out.weight[t]).astype(mx.float32)
-    return np.array(_carry(llm, h, J)[0].astype(mx.float32) @ rows.T)
+
+
+def word_scores(llm, h, tokens, J=None):
+    """[state, word]: scores for a few words only, which is much faster than the whole vocabulary."""
+    return np.array(_carry(llm, h, J)[0].astype(mx.float32) @ word_rows(llm, tokens).T)
 
 
 def band_score(scores, layers):

@@ -1,0 +1,3 @@
+{"layer": 16, "tokens": 3829, "prompts": 20, "explained": 0.9592812284827232, "left_over": 0.09014558792114258, "present_middle": 45.0, "trained": 53}
+{"layer": 31, "tokens": 3829, "prompts": 20, "explained": 0.7505752891302109, "left_over": 0.10598742961883545, "present_middle": 55.0, "trained": 60}
+{"layer": 40, "tokens": 3829, "prompts": 20, "explained": 0.7269411385059357, "left_over": 0.1698853075504303, "present_middle": 49.0, "trained": 60}

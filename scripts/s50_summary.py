@@ -175,7 +175,7 @@ def draw(turns, name, other=None, only=""):
                   bbox_to_anchor=(0.5, -0.03), fontsize=9)
     low_ax.plot(xs, [turns[t]["mean_valid"] for t in xs], color="#257de0", linewidth=2, marker="o", markersize=5)
     low_ax.set_ylim(0)
-    low_ax.set_ylabel("Average number\nstill valid")
+    low_ax.set_ylabel(f"Animals still fitting\n(of {len(ANIMALS)})")
     low_ax.set_xlabel("Questions answered so far")
     low_ax.set_xticks(xs)
     top_ax.yaxis.get_major_locator().set_params(integer=True)
