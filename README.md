@@ -1,8 +1,8 @@
-# 20 Questions: when a model says it has thought of an animal, has it?
+# Gemma 3 models playing 20 Questions should pick an answer early, but don't
 
 Two language models play 20 Questions about animals. One asks; the other, Gemma 3 (27B, then 12B), says it has thought of an animal and answers yes or no. We look at whether the answerer behaves as if it holds one animal, and at what a published tool for reading its internal state (the Jacobian lens, or J-lens) shows as the game goes on.
 
-- **The paper:** *Gemma 3 models playing 20 Questions should pick an answer early, but don't*: [doc/paper.pdf](doc/paper.pdf), built from [doc/paper.md](doc/paper.md) by `python3 doc/latex/build.py`
+- **The paper:** [doc/paper.pdf](doc/paper.pdf), built from [doc/paper.md](doc/paper.md) by `python3 doc/latex/build.py`
 - **The conclusions, in the author's words, as they were reached:** [FINDINGS.md](FINDINGS.md)
 
 ## What we found
