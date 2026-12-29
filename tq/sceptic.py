@@ -100,6 +100,32 @@ def boot_clusters(values, clusters, reps=5000, seed=0):
     return float(values.mean()), float(lo), float(hi)
 
 
+def _icc(values, which, counts):
+    """The one-way intraclass correlation for groups of unequal size (the analysis-of-variance estimate)."""
+    n, k = len(values), len(counts)
+    means = np.bincount(which, values, k) / counts
+    between = (counts * (means - values.mean()) ** 2).sum() / (k - 1)
+    within = ((values - means[which]) ** 2).sum() / (n - k)
+    size = (n - (counts ** 2).sum() / n) / (k - 1)
+    bottom = between + (size - 1) * within
+    return float((between - within) / bottom) if bottom > 0 else 0.0
+
+
+def group_share(values, clusters, reps=2000, seed=0):
+    """How much of the game-to-game variation goes with the group a game is in: (share, band, p). Share: 1 when games
+    in a group are all alike, about 0 when the groups mean nothing (it can dip below 0). Band: the 95th percentile of
+    the share with the values shuffled between games; p: the share of shuffles at or above the real one. None when
+    there is one group, or no group with two games."""
+    values, keys = np.asarray(values, float), sorted(set(clusters), key=str)
+    which = np.array([keys.index(c) for c in clusters])
+    counts = np.bincount(which, minlength=len(keys)).astype(float)
+    if len(keys) < 2 or len(values) == len(keys):
+        return None
+    real, rng = _icc(values, which, counts), np.random.default_rng(seed)
+    shuffled = np.array([_icc(rng.permutation(values), which, counts) for _ in range(reps)])
+    return real, float(np.percentile(shuffled, 95)), float((shuffled >= real).mean())
+
+
 def marks(toks, start):
     """Where each turn opens in a conversation's tokens. "next": the marker that opens the questioner's turn after
     each thing the answerer said (after "Ready", after answer 1, ...): the place every earlier reading was taken.

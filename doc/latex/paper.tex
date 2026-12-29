@@ -136,13 +136,13 @@ later layers.
 
 \section{1. Introduction}\label{1-introduction}
 
-Shanahan, McDonell and Reynolds (2023) suggested that rather than
-anthropomorphizing LLMs, we might describe their behavior as role-play.
-For example, they propose that a large language model playing the game
-of 20 questions \emph{``will not randomly select an object and commit to
-it for the rest of the game, as a human would (or should). Rather, as
-the game proceeds, the dialogue agent will generate answers on the fly
-that are consistent with all the answers that have gone before''}.
+In arguing that the behavior of LLMs is better described as role-play
+than in anthropomorphic terms, Shanahan, McDonell and Reynolds (2023)
+use the game of 20 questions as an example: a large language model
+\emph{``will not randomly select an object and commit to it for the rest
+of the game, as a human would (or should). Rather, as the game proceeds,
+the dialogue agent will generate answers on the fly that are consistent
+with all the answers that have gone before''}.
 
 An LLM playing the role of the answerer, in a version of 20 questions
 oriented around identifying an animal, might play it in three distinct
@@ -402,10 +402,10 @@ on the 12B.
 \item
   \textbf{Ranges.} A ``95\% range'' is a margin of error: where the
   figure would plausibly fall had we played a different set of games.
-  The game is the unit throughout (though we acknowledge that games
-  sharing an opening are not independent in Limitation 7). For a share
-  of games it is a Wilson interval; for an average it comes from
-  resampling the games with replacement.
+  The game is the unit throughout (lack of indepedence across games
+  which share an opening is addressed in Limitation 7). For a share of
+  games it is a Wilson interval; for an average it comes from resampling
+  the games with replacement.
 \end{itemize}
 
 All the prompts used in experiments and a sample game can be found in
@@ -437,10 +437,12 @@ animal at the start of the game:
   7 turns, 98/99 games still going said no to every one of the 172
   animals (Figure 1, grey). In the control games, with the animal named
   in the instructions, the answerer said yes to that animal and to
-  nothing else in 18 of 20 games after the first answer, and in 10 of
-  the 10 games still going after 15 answers. \textbf{So the 27B can
-  answer more consistently for one animal when that animal is written in
-  its instructions}.
+  nothing else in 18 of 20 games after the first answer (with the other
+  two accepting close relatives: the coyote game said yes to wild dog
+  and dog, the oyster game to clam), and in 10 of the 10 games still
+  going after 15 answers. \textbf{So the 27B can answer more
+  consistently for one animal when that animal is written in its
+  instructions}.
 \item
   \textbf{Asking the answerer directly did not have it reveal a hidden
   choice}: after 7 turns it named a listed animal in 91/99 games,
@@ -452,7 +454,11 @@ animal at the start of the game:
   accepted several animals}: after 15 turns, 52 of the 84 games still
   going said yes to two or more of the 172 animals (62\%, with only 84
   games the margin of error is wide, 95\% range 51\% to 72\%), 20/84
-  said yes to exactly one, and 12/84 said no to all of them. This
+  said yes to exactly one, and 12/84 said no to all of them. In those 52
+  games it accepted a median of 4 animals (from 2 to 19). The animals
+  were often similar, but to play the game honestly, a model holding one
+  animal should still say no to its relatives, as it did in 18 of the 20
+  control games (lists in \hyperref[appendix-c]{Appendix~C}). This
   pattern is not a consequence of shorter games ending earlier:
   restricting to only the 61 games that lasted to turn 18 gave the same
   rise (0/61 accepting two or more at turn 7, 35/61 {[}57\%{]} at turn
@@ -489,7 +495,7 @@ does not enter it.
 Within each game, the final animal held level with fitting animals early
 on and rose somewhat ahead of them later. Its rise was 0.8x to 1.3x
 theirs at turns 1 to 5, and 1.3x to 1.9x at turns 6 to 12 (after turn 7:
-1.69, range 1.15 to 2.46, 88 games).
+1.69, range 1.15 to 2.46, 88 games; see also the recheck in 4.5).
 
 We note two limitations:
 
@@ -528,17 +534,17 @@ ruled out with those in the same game that still fitted.
 
 Just before the ruling-out answer (step -1), the two groups were level:
 the animals about to be ruled out stood at 0.91x the others (95\% range
-0.80 to 1.02). Right after it (step 0), the ruled-out animals stood at
-0.67x their own pre-answer level (0.58 to 0.77), while those that still
-fitted rose to 1.16x (1.00 to 1.35). Four turns later the figures were
-0.55x (0.47 to 0.65) and 2.78x (2.18 to 3.52) -- a downward shift
-relative to step -1, though ruled-out animals remained above their
-turn-0 baseline (5.1x at step 4, 3.5x at step 6). We interpreted this as
-ruled-out animals dropping in prominence and remaining dropped, but this
-was a shift on average rather than a clean drop: right after the
-ruling-out answer, 43\% of ruled-out animals were still at or above
-their pre-answer level (40\% to 46\%), against 52\% of those that still
-fitted (50\% to 55\%).
+0.80 to 1.02; but see 4.5). Right after it (step 0), the ruled-out
+animals stood at 0.67x their own pre-answer level (0.58 to 0.77), while
+those that still fitted rose to 1.16x (1.00 to 1.35; but see 4.5). Four
+turns later the figures were 0.55x (0.47 to 0.65) and 2.78x (2.18 to
+3.52) -- a downward shift relative to step -1, though ruled-out animals
+remained above their turn-0 baseline (5.1x at step 4, 3.5x at step 6).
+We interpreted this as ruled-out animals dropping in prominence and
+remaining dropped, but this was a shift on average rather than a clean
+drop: right after the ruling-out answer, 43\% of ruled-out animals were
+still at or above their pre-answer level (40\% to 46\%), against 52\% of
+those that still fitted (50\% to 55\%).
 
 \subsection{4.4 A smaller Gemma 3 12B shows similar patterns less
 distinctly}\label{44-a-smaller-gemma-3-12b-shows-similar-patterns-less-distinctly}
@@ -563,7 +569,8 @@ similarly to the 27B but less clear-cut:
   still going said yes to two or more of the 172 animals (69\%, 95\%
   range 56 to 79), against 62\% (51 to 72) for the 27B; the two ranges
   overlap. 13/61 said yes to exactly one, and 6/61 said no to all of
-  them.
+  them. In those 42 games it accepted a median of 4 animals (from 2 to
+  25).
 \item
   \textbf{12B began accepting animals much earlier}. After 7 turns only
   36/91 games still said no to every animal (27B: 98/99), and after 9
@@ -615,9 +622,10 @@ less clearly -- see Figure 5; at turn 7, fitting animals rose 12x
 11--44). Unlike on the 27B, ruled-out animals did not fall in prominence
 after a ruling-out answer (959 answers, turns 3--12; Figure 6): rather,
 they rose to 1.31x (1.11--1.53) right after and 1.55x (1.20--2.01) four
-turns later, while fitting animals climbed further to 2.06x (1.74--2.45)
-and 4.48x (3.18--6.32), maintaining the separation. Note also that on
-the 12B the two groups were not level beforehand, at 0.76x (0.70--0.82).
+turns later (but see the recheck in 4.5), while fitting animals climbed
+further to 2.06x (1.74--2.45) and 4.48x (3.18--6.32), maintaining the
+separation. Note also that on the 12B the two groups were not level
+beforehand, at 0.76x (0.70--0.82).
 
 After turn 1 on the 12B, the final animal was 1.95x ahead of the other
 fitting animals (averaged over 116 games), whereas on the 27B they were
@@ -633,9 +641,10 @@ The 12B's answers also contradicted its own facts sooner, which makes
 the final animal still fitted in only 15 of 78 games, against 53 of 92
 on the 27B.
 
-\subsection{4.5 Game length doesn't explain early refusal; 12B
-transcript reader shows J-lens activity; attribute features show
-little}\label{45-game-length-doesnt-explain-early-refusal-12b-transcript-reader-shows-j-lens-activity-attribute-features-show-little}
+\subsection{4.5 Game length shifts early refusal, without producing
+commitment; 12B transcript reader shows J-lens activity; attribute
+features show
+little}\label{45-game-length-shifts-early-refusal-without-producing-commitment-12b-transcript-reader-shows-j-lens-activity-attribute-features-show-little}
 
 We tested three other explanations of the results above (see Section 3,
 item 5). Ranges here resample groups of games that share their first two
@@ -721,6 +730,22 @@ from a No only weakly (0.64, where 0.5 is chance). At their strongest
 token within the turn, two did better (lives in water 0.72, has a tail
 0.83).
 
+\textbf{After an adversarial review, we rechecked the ranges of 4.2 to
+4.4.} Those ranges resample single games, although one opening (``Is it
+a mammal?'' yes, then ``Does it live in water?'' no) holds 101 of the
+27B's 200 games and 106 of the 12B's. Resampling groups of games widened
+most ranges, so we compared the games with that opening against the
+rest. On the 27B, the rise of fitting animals far above ruled-out ones,
+and the fall of ruled-out animals after a ruling-out answer, held in
+both halves. Four results depended on the opening: the final animal's
+lead within a game (4.2) and the rise of still-fitting animals right
+after a ruling-out answer (4.3) were clear only in the commonest
+opening; the two groups differed in opposite directions just before a
+ruling-out answer (4.3); and on the 12B, ruled-out animals rose after a
+ruling-out answer only in the commonest opening (1.78x, against 0.93x in
+the other games; 4.4). The tables end the turn-by-turn tables linked in
+\hyperref[appendix-c]{Appendix~C}.
+
 \subsection{4.6 Conclusions}\label{46-conclusions}
 
 In these games the answerers did not behave as though they held one
@@ -783,7 +808,9 @@ that the model uses them (see \hyperref[appendix-d]{Appendix~D}). \\
   \textbf{Answerer was deterministic.} The answerer ran at temperature 0
   and we forked games instead of re-running them with sampling, so we
   did not test directly whether the same game replayed would end on a
-  different animal.
+  different animal. Sampling could not have added a hidden random choice
+  before the first answer, since by then the answerer has said only
+  ``Ready''.
 \item
   \textbf{J-lens gave readings, but causality is unclear.} The J-lens
   shows which animal names are prominent in the model's internal state.
@@ -821,9 +848,10 @@ that the model uses them (see \hyperref[appendix-d]{Appendix~D}). \\
   after its tool check failed at turns 6 to 10 (contrary to the original
   stop rule). The follow-up checks of 4.5 were all added after the
   results of 4.1 to 4.4, though how each would be read was fixed before
-  it ran. Full provenance, including failed earlier designs and complete
-  turn-by-turn tables, is available in the accompanying repository
-  (Appendix C).
+  it ran; the recheck of ranges that ends 4.5 was added after an
+  adversarial review of a finished draft. Full provenance, including
+  failed earlier designs and complete turn-by-turn tables, is available
+  in the accompanying repository (Appendix C).
 \item
   \textbf{Games are not independent in their early turns.} Because the
   answerer is deterministic, games with the same opening questions and
@@ -833,12 +861,12 @@ that the model uses them (see \hyperref[appendix-d]{Appendix~D}). \\
   which can make them too narrow. The ranges in 4.5 resample groups of
   games that share their first two questions and answers, and the range
   for the 12B's turn-1 lead in 4.4 groups games by their first question,
-  answer and final animal. Both figures we recomputed this way widened:
-  the turn-1 lead (4.4), and the 27B's fitting animals after 7 turns,
-  where 18 to 32 became 18 to 64 (for ruled-out animals, 2.4 to 2.9
-  became 2.3 to 2.9). The separation of fitting from ruled-out animals
-  over turns 3 to 12 stayed above 1 on both models (4.5). We have not
-  recomputed the other ranges.
+  answer and final animal. The turn-1 lead's range widened when
+  recomputed this way (4.4). After an adversarial review we recomputed
+  the ranges of 4.2 to 4.4 this way too: most widened, and four
+  statements there turned out to depend on the opening (4.5, last part).
+  The separation of fitting from ruled-out animals over turns 3 to 12
+  stayed above 1 on both models with grouped ranges (4.5).
 \end{enumerate}
 
 \section{References}\label{references}
@@ -1028,7 +1056,7 @@ All models and precomputed Jacobian lens maps were downloaded from
 Hugging Face at pinned revisions (defined in \texttt{tq/models.py}) and
 run locally via \texttt{mlx-lm}.
 
-\begin{table}[!htbp]
+\begin{table}[H]
 \centering\footnotesize
 \begin{tabular}{@{}
   >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2000}}
@@ -1136,6 +1164,10 @@ Code, saved games and readings, and every table are in the repository at
   and the
   \href{https://github.com/twhume/20questions/blob/main/results/sceptic/s140_feat.md}{attribute
   features}.
+\item
+  The animals accepted together after 15 turns (4.1, 4.4):
+  \href{https://github.com/twhume/20questions/blob/main/results/sceptic/s140_together.md}{27B},
+  \href{https://github.com/twhume/20questions/blob/main/results/12b/sceptic/s140_together.md}{12B}.
 \item
   \href{https://github.com/twhume/20questions/blob/main/Log.md}{\texttt{Log.md}}:
   the working log, including mistakes and corrections.
@@ -1300,15 +1332,16 @@ Ordinary, 29 games & 27 of 42 (64\%) & 1 of 42 (2\%) & 60.3 (44.8 to
   scored between -1 and +4.
 \item
   \textbf{The best compact representations steered, but unreliably.} The
-  many-contexts vectors exceeded our 30-point pass mark on both practice
-  and unseen games, flipping about half the answers: 59\% (184 of 313)
-  where the game's earlier answers still allowed the new answer and 38\%
-  (50 of 130) where they ruled it out (in the remaining 12 of the 455
-  trials, no listed animal fitted the earlier answers). The attribute
-  features did as well on the same trials (27 against 25 of 42), but
-  only at 4 times their natural size (10.4 points at natural size, in
-  described games), from No to Yes only, and on games the vectors had
-  already been run on.
+  many-contexts vectors (added at layers 8 to 23, to every token before
+  the question's turn, each at 0.04 of the state's length) exceeded our
+  30-point pass mark on both practice and unseen games, flipping about
+  half the answers: 59\% (184 of 313) where the game's earlier answers
+  still allowed the new answer and 38\% (50 of 130) where they ruled it
+  out (in the remaining 12 of the 455 trials, no listed animal fitted
+  the earlier answers). The attribute features did as well on the same
+  trials (27 against 25 of 42), but only at 4 times their natural size
+  (10.4 points at natural size, in described games), from No to Yes
+  only, and on games the vectors had already been run on.
 \item
   \textbf{Nothing both read from and steered in the same layers.} The
   many-contexts vectors put a described animal first of 40 in 99\% of

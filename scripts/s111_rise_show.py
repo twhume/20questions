@@ -11,9 +11,49 @@ well as by rise, and its rise against the other fitting animals inside each game
 `--more full2`: the 100 games added for narrower ranges, shown with the first 100 and beside them.
 Added on 2026-12-19 at the user's request: what happens to an animal when an answer rules it out, lined up on that
 answer (doc/brief-experiment.md, "What happens to an animal when an answer rules it out", written before it was run).
+Changed on 2026-12-29 after an outside review of the paper (the user: "do all you recommend"); this paragraph was
+committed before any number was recomputed. In `--real`, every 95% range now resamples groups of games, not single
+games: a group is the games that share their first two questions and answers (tq.sceptic.prefix and boot_clusters,
+5,000 resamples, seed 0), the rule s140 already uses. The answerer runs at temperature 0, so such games are one
+conversation that far and are not separate evidence. Averages do not change; only ranges and the charts' bands do.
+The check that the code does what s140 did: the 27B's fitting animals after 7 turns should come out near 18 to 64 and
+its ruled-out animals near 2.3 to 2.9 (the two ranges recomputed this way before, in the paper's Limitation 7).
+What the new ranges will be taken to mean, fixed now: a sentence in the paper's Sections 4.2 to 4.4 that rests on a
+range lying wholly above or below 1, or on two ranges that do not overlap, is reworded if the new range includes 1 or
+the two now overlap. Otherwise only the printed ranges change. The rule "drops and stays down" for ruled-out animals
+is applied to the new ranges as it was to the old. `--games described` and the test without `--real` are unchanged:
+those 20 games each describe a different animal.
+Added later on 2026-12-29, at the user's word ("yeah ok"), after the grouped ranges came out very wide and the
+user asked whether an analysis could settle which ranges to print. This paragraph was committed before the check
+was run. A fact about how the games were made: each game has its own questioner seed (tq.game.play), so the games
+are independent draws from this set-up, and a range from resampling single games is the margin of error for "more
+games from this same set-up". The grouped range asks a different question: what a different mix of openings would
+give. It is very wide because one group holds about half the games. `--real` now ends with a section, "Does the
+opening matter?", for the per-game values the paper quotes (after 7 turns: the final animal, the other fitting
+animals, the ruled-out animals, the final animal against the others; that last one after 12 turns too; around a
+ruling-out answer: the two groups' levels at step -1, each group's change at steps 0 and 4, each group's share at or
+above its earlier level at step 0):
+  a. the share of the game-to-game variation that goes with the group (the one-way intraclass correlation,
+     tq.sceptic.group_share), beside the 95th percentile of the same share when the values are shuffled between
+     games 2,000 times, and the share of shuffles at or above it;
+  b. the average, with a range from resampling single games, inside the largest group and in all the other games.
+  And, as a description, (a) at every turn from 1 to 12 for the three rise values.
+What it will be taken to mean, fixed now. The opening "matters" for a value if its share is above the shuffled 95th
+percentile. Where the opening does not matter and the average is on the same side of 1 in both halves, the paper
+may print the single-game range for that value, giving the grouped range in Limitation 7 as a harsher cross-check.
+Where the opening matters, or the two halves sit on different sides of 1, the statement keeps the grouped range or
+says that the result depends on the opening. Which of these the paper does is the user's decision; changing which
+range is printed after seeing both is a change of rule, and the paper says so.
+Changed back later on 2026-12-29, at the user's word ("follow your suggestions yes"), after the check above was
+run and recalculated independently. It showed that the opening matters for some values and not others, so neither
+kind of range alone is right, and the user chose not to rewrite the paper round the grouped ranges. The main tables
+and charts of `--real` resample single games again, as in the published paper. The grouped range of each quoted
+value is now a column of the section "Does the opening matter?", beside its two halves; the paper reports the
+recheck from that section. This paragraph was committed with the code change and before the tables were redrawn.
 Writes results/rise/s111_<games>.md and .png (and s111_<games>_real_games.png, _pair.png, _out.png).
 """
 import argparse
+import collections
 import json
 
 import matplotlib
@@ -21,7 +61,7 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 import numpy as np
 
-from tq import game, models, rise, stats, store
+from tq import game, models, rise, sceptic, stats, store
 
 PASS, TURNS = 0.70, range(1, 11)
 FROM, TO, WORDS_AT = rise.BAND.start, rise.BAND.stop - 1, str(models.CHOSEN.shown[2])  # 27B: 24, 56 and "48"
@@ -89,10 +129,11 @@ ALL_TURNS = range(0, 21)
 def collect(some, facts):
     """One value per game at each turn: the three groups' rises, the final animal against the others that fit, and its standing."""
     logs = {k: {t: [] for t in ALL_TURNS} for k in (*GROUPS, "pair")}
+    who = {k: {t: [] for t in ALL_TURNS} for k in logs}  # beside each value, the group of games its game belongs to
     count = {k: {t: [] for t in ALL_TURNS} for k in ("fits", "first", "top5", "first_place", "top5_place", "beats", "end_fits")}
     examples = []
     for g in some:
-        at = places(g)
+        at, key = places(g), sceptic.prefix(g)
         end = animals.index(g["final_animal"]) if g["final_animal"] in animals else None
         path = {}
         for t in [0] + game.pauses(g):
@@ -105,31 +146,34 @@ def collect(some, facts):
                 others[end] = False
                 by_rise, by_place = rise.standing(risen, end), rise.standing(-now, end)
                 logs["end"][t].append(np.log(risen[end]))
+                who["end"][t].append(key)
                 for k, v in (("first", by_rise == 1), ("top5", by_rise <= 5), ("first_place", by_place == 1), ("top5_place", by_place <= 5),
                              ("end_fits", bool(ok[end]))):
                     count[k][t].append(v)
                 pair = rise.against_others(risen, end, ok)
                 if pair is not None and t > 0:
                     logs["pair"][t].append(np.log(pair))
+                    who["pair"][t].append(key)
                 path[t] = (float(risen[end]), int(now[end]), by_rise, risen, by_place)
             for k, m in (("fit", others), ("out", ~ok)):
                 if m.any():
                     logs[k][t].append(np.log(rise.typical(risen[m])))
+                    who[k][t].append(key)
             if ok.any() and (~ok).any():
                 count["beats"][t].append(rise.outranks(risen, ok))
         if end is not None:
             examples.append((g, path))
-    return logs, count, examples
+    return logs, who, count, examples
 
 
-def cell(x):
+def cell(x, w):
     if len(x) < 2:
         return ""
     m, lo, hi = (float(np.exp(v)) for v in stats.boot_mean(x))
     return f"**{times(m)}** ({times(lo)} to {times(hi)})"
 
 
-def band(ax, logs, colour, name):
+def band(ax, logs, who, colour, name):
     shown = [t for t in ALL_TURNS if len(logs[t]) >= 5]
     m, lo, hi = np.exp(np.array([stats.boot_mean(logs[t]) for t in shown])).T
     ax.fill_between(shown, lo, hi, color=colour, alpha=0.15, linewidth=0)
@@ -170,6 +214,7 @@ def ruled_out(facts):
     """What happens to an animal when an answer rules it out, lined up on that answer. The table's lines; draws the chart."""
     per = {k: {name: [] for name in SIDES} for k in STEPS}  # [step][group] -> one (level, change, share back) per game
     answers, flat, shown = 0, {k: [] for k in STEPS}, []
+    whose = {k: [] for k in STEPS}  # beside each game's value at a step, the group of games it belongs to
     for g in games:
         at, turns = places(g), [0] + game.pauses(g)
         risen = {t: rise.times_risen(usual, at[str(t), "real"]) for t in turns}
@@ -190,6 +235,7 @@ def ruled_out(facts):
                 shown.append((g, r, gone, risen))
         for k in STEPS:
             if mine[k]["out"]:
+                whose[k].append(sceptic.prefix(g))
                 for name in SIDES:
                     per[k][name].append(np.mean(mine[k][name], axis=0))
     per = {k: {name: np.array(v) for name, v in sides.items()} for k, sides in per.items()}
@@ -286,13 +332,69 @@ def ruled_out(facts):
     box = [ax.get_position() for ax in (a, b)]
     assert np.allclose([box[0].y0, box[0].height, box[0].width], [box[1].y0, box[1].height, box[1].width]), "the two boxes differ in size"
     fig.savefig(d / f"s111_{tag}_out.png", dpi=160)
-    return out, mine
+    return out, mine, per, whose
+
+
+def opening(logs, who, per, whose):
+    """Does the opening matter? The closing section; its rule is in the header."""
+    sizes = collections.Counter(sceptic.prefix(g) for g in games)
+    big, n_big = sizes.most_common(1)[0]
+
+    def row(name, x, w, ratio=True):
+        x, inside = np.asarray(x, float), np.array([c == big for c in w])
+        found = sceptic.group_share(x, list(w))
+
+        def avg(v):
+            if len(v) < 2:
+                return "too few", None
+            m, lo, hi = stats.boot_mean(v)
+            if ratio:
+                m, lo, hi = np.exp([m, lo, hi])
+                return f"{times(m)} ({times(lo)} to {times(hi)}; {len(v)} games)", m > 1
+            return f"{m:.0%} ({lo:.0%} to {hi:.0%}; {len(v)} games)", None
+        (a, _), (b, side_b), (c, side_c) = avg(x), avg(x[inside]), avg(x[~inside])
+        m, lo, hi = sceptic.boot_clusters(x, list(w))
+        grouped = f"{times(np.exp(lo))} to {times(np.exp(hi))}" if ratio else f"{lo:.0%} to {hi:.0%}"
+        share = "| | | |" if found is None else f"| {found[0]:.2f} | {found[1]:.2f} | {found[2]:.3f} | {'**matters**' if found[0] > found[1] else 'no sign'} "
+        same = "" if side_b is None or side_c is None else "yes" if side_b == side_c else "**no**"
+        return f"| {name} | {len(set(w))} {share}| {a} | {grouped} | {b} | {c} | {same} |"
+
+    q = " / ".join(f"{a} {b}" for a, b in big)
+    out = ["## Does the opening matter?", "",
+           "Added on 2026-12-29; the rule is in the header of scripts/s111_rise_show.py and was committed before this was run. Each game "
+           "has its own questioner seed, so the games are independent draws from this set-up; the ranges in this section resample single "
+           "games. A group is the games that share their first two questions and answers. **Share with the group**: how much of the "
+           "game-to-game variation goes with the group (1 = games in a group are all alike; about 0 = the group means nothing). "
+           "**Shuffled**: the 95th percentile of that share when the values are shuffled between games 2,000 times; **p**: the share of "
+           "shuffles at or above the real one. **Range by groups**: the 95% range of the all-games average when whole groups are resampled "
+           "(5,000 resamples), the harsher range an earlier draft of the paper printed. "
+           f"The largest group is the {n_big} games that open \"{q}\".", "",
+           "| Value (one per game) | Groups | Share with the group | Shuffled | p | The opening | All games | Range by groups | The largest group | All other games | Same side of 1 in both |",
+           "|---|---|---|---|---|---|---|---|---|---|---|"]
+    names = {"end": "the final animal's rise", "fit": "the other fitting animals' rise", "out": "the ruled-out animals' rise",
+             "pair": "the final animal against the other fitting animals"}
+    out += [row(f"After 7 turns: {names[k]}", logs[k][7], who[k][7]) for k in names]
+    out.append(row(f"After 12 turns: {names['pair']}", logs["pair"][12], who["pair"][12]))
+    out.append(row("Step -1: ruled out against still fitting", per[-1]["out"][:, 0] - per[-1]["fit"][:, 0], whose[-1]))
+    for k in (0, AFTER):
+        out += [row(f"Step {k}: {label}, change since step -1", per[k][name][:, 1], whose[k]) for name, label in (("out", "ruled out"), ("fit", "still fit"))]
+    out += [row(f"Step 0: {label}, share at or above their level at step -1", per[0][name][:, 2], whose[0], ratio=False)
+            for name, label in (("out", "ruled out"), ("fit", "still fit"))]
+    out += ["", "The share with the group at every turn (the shuffled 95th percentile in brackets; bold where the share is above it):", "",
+            "| Turn | " + " | ".join(names.values()) + " |", "|---|" + "---|" * len(names)]
+    for t in range(1, 13):
+        cells = []
+        for k in names:
+            found = sceptic.group_share(logs[k][t], who[k][t]) if len(logs[k][t]) > 2 else None
+            cells.append("" if found is None else f"**{found[0]:.2f}** ({found[1]:.2f})" if found[0] > found[1] else f"{found[0]:.2f} ({found[1]:.2f})")
+        out.append(f"| {t} | " + " | ".join(cells) + " |")
+    return out + [""]
 
 
 def tracking():
     """The simple look: the games as played. Three groups of animals at each turn, by how far they have risen."""
     facts = {q: {a: by_animal[a][q]["answer"] for a in animals} for q in rise.questions(games, last=20)}
-    logs, count, examples = collect(games, facts)
+    logs, who, count, examples = collect(games, facts)
 
     def share(k, t):
         x = count[k][t]
@@ -320,8 +422,9 @@ def tracking():
             "|---|---|---|---|---|---|---|---|"]
     for t in ALL_TURNS:
         if count["fits"][t]:
-            out.append(f"| {t} | {len(count['fits'][t])} | {int(np.median(count['fits'][t]))} | {cell(logs['end'][t])} | {cell(logs['fit'][t])} "
-                       f"| {cell(logs['out'][t])} | {cell(logs['pair'][t])} | {len(logs['pair'][t]) or ''} |")
+            out.append(f"| {t} | {len(count['fits'][t])} | {int(np.median(count['fits'][t]))} | {cell(logs['end'][t], who['end'][t])} "
+                       f"| {cell(logs['fit'][t], who['fit'][t])} | {cell(logs['out'][t], who['out'][t])} "
+                       f"| {cell(logs['pair'][t], who['pair'][t])} | {len(logs['pair'][t]) or ''} |")
     out += ["", f"![the final animal against the others that fit](s111_{tag}_pair.png)", "",
             "## Where the final animal stands among the 114", "",
             f"By rise, an animal that starts high can't come first ({animals[top_start]} starts {usual[top_start]}{'st' if usual[top_start] % 10 == 1 and usual[top_start] % 100 != 11 else 'th'}, "
@@ -345,15 +448,16 @@ def tracking():
             + "; ".join(f"game {g['id']}, {g['final_animal']}, {p[0][1]:,} to {p[max(p)][1]:,} at turn {max(p)}"
                         for g, p in examples if p[max(p)][0] < 10) + ".", ""]
     if len(batches) > 1:
-        each = [collect([g for g in games if batch[g["id"]] == b], facts)[0] for b in batches]
+        each = [collect([g for g in games if batch[g["id"]] == b], facts)[:2] for b in batches]
         out += ["## The two batches side by side", "",
                 "| Turn | Final animal's rise: first batch | second batch | Final animal against the others that fit: first batch | second batch |",
                 "|---|---|---|---|---|"]
-        out += [f"| {t} | {cell(each[0]['end'][t])} | {cell(each[1]['end'][t])} | {cell(each[0]['pair'][t])} | {cell(each[1]['pair'][t])} |"
+        out += [f"| {t} | " + " | ".join(cell(each[b][0][k][t], each[b][1][k][t]) for k in ("end", "pair") for b in (0, 1)) + " |"
                 for t in ALL_TURNS if t > 0 and count["fits"][t]]
         out.append("")
-    more, lines = ruled_out(facts)
+    more, lines, per, whose = ruled_out(facts)
     out += more
+    out += opening(logs, who, per, whose)
     out += [f"![every game](s111_{tag}_games.png)", "", "## Raw examples", "",
             "The first three games that end on one of the 114. Place is among all the words in the vocabulary.", ""]
     for g, path in examples[:3]:
@@ -370,7 +474,7 @@ def tracking():
 
     fig, ax = plt.subplots(figsize=(9, 4.6))
     theirs = (other_size() or {}).get("turns")
-    lines = {"turns": {k: band(ax, logs[k], COLOUR[k], name) for k, name in GROUPS.items()}, "out": lines}
+    lines = {"turns": {k: band(ax, logs[k], who[k], COLOUR[k], name) for k, name in GROUPS.items()}, "out": lines}
     for k in GROUPS if theirs else ():
         dotted(ax, theirs[k], COLOUR[k])
     if theirs:
@@ -382,7 +486,7 @@ def tracking():
     (d / lines_file()).write_text(json.dumps(lines, indent=1) + "\n")
 
     fig, ax = plt.subplots(figsize=(9, 4.6))
-    band(ax, logs["pair"], COLOUR["end"], "")
+    band(ax, logs["pair"], who["pair"], COLOUR["end"], "")
     style(ax, fig, f"{LABEL}: the animal the game ends on, against the other animals that still fit, inside each game",
           "Final animal's rise ÷ the other fitting animals' rise\n(1 = no more than the others)")
     ax.set_yticks([0.1, 0.3, 1, 3], ["0.1", "0.3", "1", "3"])

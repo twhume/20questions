@@ -94,6 +94,30 @@ first question and answer and final animal.
   built for the purpose. It decides nothing unless the difference is large and its range is away from 0, and fewer
   than 30 games in either half means "too few to say".
 
+--step together  (added 2026-12-29 after an outside review; the user: "let's at least look at the animals accepted
+  together"; no prediction was given. This paragraph was committed before the step was run.)
+  The reviewer's point: after 15 turns most games still going say yes to two or more of the 172 animals (the paper's
+  4.1 and 4.4). If those animals are near-twins (as in the named-animal games, where the coyote game also accepted
+  wild dog), saying yes to several is weak evidence against holding one animal.
+  The same 100 games as `onset` (and the 12B's, TQ_MODEL=12b). At pause 15, the games still going:
+  a. How many of the 172 the answerer says yes to: games with none, one, two or more; for the two-or-more games the
+     median and the smallest and largest number. The share with two or more, with a 95% range from resampling
+     clusters of games (the header's rule), beside the paper's range that treats games as separate.
+  b. How alike the accepted animals are in each two-or-more game: tq.sceptic.agreement, the share of all the
+     questions in the facts file that two animals answer the same, averaged over the pairs of accepted animals.
+     Two marks to read it against, worked out from the same facts file: every pair of the 172 animals (what an
+     unrelated pair scores), and the pairs accepted together in the named-animal games (what near-twins score).
+     Reported: the middle game's likeness, the range over games, and how many games sit nearer the near-twin mark
+     than the every-pair mark.
+  c. Every two-or-more game's accepted animals, listed. The paper may quote the first three by seed, no others.
+  d. The named-animal games: every pause where an animal other than the named one was accepted, and which.
+  The same four at pause 18, as a second look; pause 15 is the one the paper quotes.
+  What it will be taken to mean. A description, with one reading fixed now: if most two-or-more games (over half)
+  sit nearer the near-twin mark, the paper says the animals accepted together are mostly near-twins and that this
+  weakens "several animals" as evidence; if most sit nearer the every-pair mark, it says they are mostly not
+  near-twins. Either way the counts and the three sets are printed. The likeness measure is crude (it is the
+  answerer's own yes/no facts on the questions these games happened to ask), and the paper says so.
+
 ---- Steps that run the model (on the MacBook; one model process at a time) ----
 
 --step read  (reading 1)  --games full|full2 (the 200 main games), described (the 20 PRACTICE described games,
@@ -201,7 +225,7 @@ from tq import analyze, game, rise, rules, sceptic, stats, store
 
 OUT = store.RESULTS / "sceptic"
 p = argparse.ArgumentParser()
-p.add_argument("--step", required=True, choices=["against", "onset", "turn1", "alike", "read", "read_show",
+p.add_argument("--step", required=True, choices=["against", "onset", "turn1", "alike", "together", "read", "read_show",
                                                  "limits_play", "limits_guess", "limits_show", "feat", "feat_show"])
 p.add_argument("--from", dest="src", default="saved", choices=["saved", "next", "open", "reply", "obs", "kept"])
 p.add_argument("--games", default="full")
@@ -319,7 +343,7 @@ if args.step == "against":
     L += [f"| An animal with {k} | {share(v)} |" for k, v in above.items()]
     write(f"s140_against_{args.src}.md", L)
 
-if args.step in ("onset", "alike", "limits_show"):
+if args.step in ("onset", "alike", "together", "limits_show"):
     from tq.animals import ANIMALS
     main = {g["seed"]: game.with_list(g, ANIMALS) for g in store.read(store.RESULTS / "full" / "s10_play_free.jsonl")}
 
@@ -449,6 +473,56 @@ if args.step == "alike":
     if min(len({u["seed"] for u in v}) for v in halves.values()) < 30:
         L.append("\n**Too few games in a half to say (under 30).**")
     write("s140_alike.md", L)
+
+
+if args.step == "together":
+    rows = store.read(store.RESULTS / "full" / "s40_guess_free.jsonl")
+    named = store.read(store.RESULTS / "full" / "s40_guess_named.jsonl")
+    facts = {r["question"]: {k: v["answer"] for k, v in r["animals"].items()} for r in store.read(store.RESULTS / "full" / "s30_facts.jsonl")}
+
+    def accepted(r):
+        return [a for a, x in analyze.replies(r).items() if x == rules.YES]
+    extra = {}  # in the named-animal games: (named animal, another animal accepted) -> the pauses where it happened
+    for r in named:
+        for a in accepted(r):
+            if a != r["named_animal"]:
+                extra.setdefault((r["named_animal"], a), []).append((r["seed"], r["turn"]))
+    every = sceptic.agreement(facts, list(ANIMALS))
+    twins = [sceptic.agreement(facts, list(pair)) for pair in extra]
+    twin = float(np.mean(twins)) if twins else None
+    L = [f"# Which animals does the answerer say yes to together? ({rise.models.CHOSEN.label})", "",
+         "Rules: the header of scripts/s140_sceptic.py, `--step together`. Likeness of two animals: the share of the "
+         f"{len(facts)} questions in the facts file that the answerer's own facts answer the same for both (1 = always the same).", "",
+         f"- **Every pair of the 172 animals** (an unrelated pair): likeness {every:.3f}.",
+         f"- **Pairs accepted together in the named-animal games** (near-twins; {len(extra)} pairs): "
+         + (f"likeness {twin:.3f}." if twins else "none, so there is no near-twin mark."), "",
+         "## The named-animal games: any animal accepted besides the named one", "",
+         "| Named animal | Also accepted | Likeness of the two | Pauses (game seed: turns) |", "|---|---|---|---|"]
+    for (a, b), where in sorted(extra.items()):
+        seeds = "; ".join(f"{sd}: {', '.join(str(t) for sd2, t in where if sd2 == sd)}" for sd in sorted({sd for sd, _ in where}))
+        L.append(f"| {a} | {b} | {sceptic.agreement(facts, [a, b]):.3f} | {seeds} |")
+    L.append(f"\n{len({r['seed'] for r in named})} named-animal games, {len(named)} pauses; an extra animal was accepted at "
+             f"{len({w for v in extra.values() for w in v})} pauses in {len({sd for v in extra.values() for sd, _ in v})} games.")
+    for pause in (15, 18):
+        at = [r for r in rows if r["turn"] == pause]
+        sets = {r["seed"]: accepted(r) for r in at}
+        n = np.array([len(v) for v in sets.values()])
+        many = {sd: v for sd, v in sets.items() if len(v) >= 2}
+        m, lo, hi = sceptic.boot_clusters(n >= 2, [sceptic.prefix(main[sd]) for sd in sets])
+        like = {sd: sceptic.agreement(facts, v) for sd, v in many.items()}
+        x = np.array(list(like.values()))
+        L += ["", f"## After {pause} turns: the {len(at)} games still going", "",
+              f"- Says yes to none of the 172: {int((n == 0).sum())} games; to exactly one: {int((n == 1).sum())}; to two or more: {len(many)}.",
+              f"- Share with two or more: {m:.0%}, 95% range {lo:.0%} to {hi:.0%} from resampling clusters of games "
+              f"({len({sceptic.prefix(main[sd]) for sd in sets})} clusters).",
+              f"- In the two-or-more games, animals accepted: middle game {int(np.median(n[n >= 2]))}, from {int(n[n >= 2].min())} to {int(n[n >= 2].max())}.",
+              f"- Likeness of the animals accepted together: middle game {np.median(x):.3f}, from {x.min():.3f} to {x.max():.3f}."]
+        if twins:
+            near = int((np.abs(x - twin) < np.abs(x - every)).sum())
+            L.append(f"- Games nearer the near-twin mark ({twin:.3f}) than the every-pair mark ({every:.3f}): **{near} of {len(x)}**.")
+        L += ["", "| Game seed | Animals accepted | How many | Likeness |", "|---|---|---|---|"]
+        L += [f"| {sd} | {', '.join(v)} | {len(v)} | {like[sd]:.3f} |" for sd, v in sorted(many.items())]
+    write("s140_together.md", L)
 
 
 def played(name):

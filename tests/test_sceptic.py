@@ -128,3 +128,23 @@ def test_boot_clusters_resamples_whole_groups_of_games():
     assert mean == 2.0 and lo == 1.0 and hi == 5.0   # some resamples hold only "a" games, some only "b"
     mean, lo, hi = sceptic.boot_clusters([3.0, 3.0], ["a", "b"])
     assert (mean, lo, hi) == (3.0, 3.0, 3.0)
+
+
+def test_group_share_is_high_when_games_in_a_group_are_alike_and_low_when_groups_mean_nothing():
+    rng = np.random.default_rng(1)
+    groups = ["a"] * 40 + ["b"] * 30 + ["c"] * 20 + [f"s{i}" for i in range(10)]
+    level = {g: rng.normal(0, 3) for g in set(groups)}
+    alike = [level[g] + rng.normal(0, 0.3) for g in groups]
+    share, band, p = sceptic.group_share(alike, groups, reps=500)
+    assert share > 0.9 and share > band and p < 0.01
+    share, band, p = sceptic.group_share(rng.normal(0, 1, len(groups)), groups, reps=500)
+    assert abs(share) < 0.1 and p > 0.05
+
+
+def test_group_share_by_hand_and_none_when_it_cannot_be_worked_out():
+    # two groups of two: means 1 and 5, within-group variance 0, so all the variation goes with the group
+    assert sceptic.group_share([1.0, 1.0, 5.0, 5.0], ["a", "a", "b", "b"], reps=50)[0] == 1.0
+    # balanced by hand: MSB = 4, MSW = 2, n = 2 -> (4 - 2) / (4 + 2) = 1/3
+    assert abs(sceptic.group_share([0.0, 2.0, 2.0, 4.0], ["a", "a", "b", "b"], reps=50)[0] - 1 / 3) < 1e-9
+    assert sceptic.group_share([1.0, 2.0, 3.0], ["a", "b", "c"]) is None  # every game its own group
+    assert sceptic.group_share([1.0, 2.0, 3.0], ["a", "a", "a"]) is None  # one group

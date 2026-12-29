@@ -106,13 +106,14 @@ def floating(m):
     if m["rows"].count("\\\\\n") > ONE_PAGE or any(s in m["head"] for s in MAY_SPLIT):
         return m[0]
     last = re.match(r"\s*\\(?:sub)*section\{", m.string[m.end():])  # nothing follows it before the next heading
-    where = "H" if last else "!htbp"
+    where = "H" if last or any(s in m["head"] for s in IN_PLACE) else "!htbp"
     caption = f"{{\\normalsize\\raggedright {m['cap'].strip()}\\par}}\\vspace{{3pt}}\n" if m["cap"] else ""
     return ("\\begin{table}[" + where + "]\n" + caption + "\\centering\\footnotesize\n\\begin{tabular}{" + m["cols"] + "}\n\\toprule\n"
             + m["head"] + "\\midrule\n" + m["rows"] + "\\bottomrule\n\\end{tabular}\n\\end{table}\n")
 
 
 ONE_PAGE = 30  # rows: a longer table could not fit one page, and stays a longtable
+IN_PLACE = ("Pinned revision",)  # Appendix C's table: floating, it landed in the middle of the list that follows it
 MAY_SPLIT = ("The questioner", "Way of playing")  # the 20-turn game in Appendix A: held whole it left the foot of a page blank, so it may break between rows
 tex = (HERE / "paper.tex").read_text()
 tex, tables = re.subn(r"(?P<cap>\\textbf\{Table (?:[^\n]+\n)+\n)?\{\\def\\LTcaptype\{none\}[^\n]*\n\\begin\{longtable\}\[\]\{(?P<cols>.*?)\}\n"

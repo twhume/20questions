@@ -23,7 +23,7 @@ The limits are in section 4.7 of the paper. The main ones: two models from one f
 | `results/` | The 27B's saved games, readings, tables and charts. Each file is named after the script that wrote it. |
 | `results/12b/` | The same for the 12B, under the same names. |
 | `results/swap/`, `results/feat/` | The saved replies and tables behind Appendix D (27B only). |
-| `results/sceptic/`, `results/12b/sceptic/` | The saved games, readings and tables behind the follow-up checks (section 4.5). |
+| `results/sceptic/`, `results/12b/sceptic/` | The saved games, readings and tables behind the follow-up checks (section 4.5), and the lists of animals accepted together (section 4.1). |
 | `doc/` | The paper, the experiment's plan ([brief-experiment.md](doc/brief-experiment.md)), the plan and record of the J-lens check, and the claims ledger. |
 | `data/` | The J-lens authors' own test prompts (see [data/README.md](data/README.md)). |
 | `tests/` | Unit tests for the library. |

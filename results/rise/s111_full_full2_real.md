@@ -132,6 +132,42 @@ Added on 2026-12-19 at the user's request; the rule was written first. Every ans
 | 100 | 5. Does it have a long neck? No. | elk 42 → 248 → 162 → 1,219 |
 | 100 | 6. Does it have stripes? No. | tiger 48 → 79 → 22 → 1; badger 169 → 169 → 3,415 → 97; genet 94,101 → 3,158 → 2,778 → 24,316 |
 
+## Does the opening matter?
+
+Added on 2026-12-29; the rule is in the header of scripts/s111_rise_show.py and was committed before this was run. Each game has its own questioner seed, so the games are independent draws from this set-up; the ranges in this section resample single games. A group is the games that share their first two questions and answers. **Share with the group**: how much of the game-to-game variation goes with the group (1 = games in a group are all alike; about 0 = the group means nothing). **Shuffled**: the 95th percentile of that share when the values are shuffled between games 2,000 times; **p**: the share of shuffles at or above the real one. **Range by groups**: the 95% range of the all-games average when whole groups are resampled (5,000 resamples), the harsher range an earlier draft of the paper printed. The largest group is the 101 games that open "Is it a mammal? Yes. / Does it live in water? No.".
+
+| Value (one per game) | Groups | Share with the group | Shuffled | p | The opening | All games | Range by groups | The largest group | All other games | Same side of 1 in both |
+|---|---|---|---|---|---|---|---|---|---|---|
+| After 7 turns: the final animal's rise | 25 | 0.14 | 0.20 | 0.130 | no sign | 38 (24 to 62; 94 games) | 25 to 71 | 33 (16 to 70; 39 games) | 42 (23 to 75; 55 games) | yes |
+| After 7 turns: the other fitting animals' rise | 35 | 0.24 | 0.13 | 0.002 | **matters** | 24 (18 to 32; 190 games) | 18 to 67 | 16 (11 to 22; 100 games) | 36 (23 to 60; 90 games) | yes |
+| After 7 turns: the ruled-out animals' rise | 38 | -0.01 | 0.16 | 0.515 | no sign | 2.63 (2.39 to 2.88; 199 games) | 2.36 to 2.89 | 2.62 (2.28 to 2.98; 101 games) | 2.64 (2.30 to 2.99; 98 games) | yes |
+| After 7 turns: the final animal against the other fitting animals | 21 | 0.29 | 0.18 | 0.004 | **matters** | 1.69 (1.15 to 2.46; 88 games) | 0.76 to 2.37 | 2.09 (1.28 to 3.39; 39 games) | 1.42 (0.83 to 2.40; 49 games) | yes |
+| After 12 turns: the final animal against the other fitting animals | 13 | -0.15 | 0.21 | 0.890 | no sign | 1.91 (1.14 to 3.28; 58 games) | 1.09 to 2.77 | 1.86 (0.80 to 4.33; 28 games) | 1.96 (1.00 to 3.95; 30 games) | yes |
+| Step -1: ruled out against still fitting | 38 | 0.55 | 0.20 | 0.000 | **matters** | 0.91 (0.80 to 1.02; 200 games) | 0.46 to 1.09 | 1.12 (1.01 to 1.24; 101 games) | 0.74 (0.59 to 0.91; 99 games) | **no** |
+| Step 0: ruled out, change since step -1 | 38 | 0.10 | 0.17 | 0.152 | no sign | 0.67 (0.58 to 0.77; 200 games) | 0.54 to 0.76 | 0.71 (0.62 to 0.83; 101 games) | 0.63 (0.50 to 0.79; 99 games) | yes |
+| Step 0: still fit, change since step -1 | 38 | 0.27 | 0.20 | 0.019 | **matters** | 1.16 (1.00 to 1.35; 200 games) | 0.89 to 1.32 | 1.24 (1.06 to 1.47; 101 games) | 1.09 (0.83 to 1.42; 99 games) | yes |
+| Step 4: ruled out, change since step -1 | 35 | 0.11 | 0.12 | 0.056 | no sign | 0.55 (0.47 to 0.65; 187 games) | 0.43 to 0.63 | 0.61 (0.49 to 0.74; 97 games) | 0.50 (0.38 to 0.65; 90 games) | yes |
+| Step 4: still fit, change since step -1 | 35 | 0.16 | 0.19 | 0.085 | no sign | 2.78 (2.18 to 3.52; 187 games) | 1.75 to 3.55 | 3.21 (2.39 to 4.34; 97 games) | 2.38 (1.58 to 3.50; 90 games) | yes |
+| Step 0: ruled out, share at or above their level at step -1 | 38 | 0.21 | 0.13 | 0.008 | **matters** | 43% (40% to 46%; 200 games) | 38% to 47% | 44% (41% to 47%; 101 games) | 42% (37% to 46%; 99 games) |  |
+| Step 0: still fit, share at or above their level at step -1 | 38 | 0.07 | 0.13 | 0.195 | no sign | 52% (50% to 55%; 200 games) | 50% to 56% | 52% (49% to 55%; 101 games) | 53% (48% to 57%; 99 games) |  |
+
+The share with the group at every turn (the shuffled 95th percentile in brackets; bold where the share is above it):
+
+| Turn | the final animal's rise | the other fitting animals' rise | the ruled-out animals' rise | the final animal against the other fitting animals |
+|---|---|---|---|---|
+| 1 | **0.61** (0.24) | **1.00** (0.16) | **1.00** (0.16) | 0.23 (0.25) |
+| 2 | **0.73** (0.16) | **1.00** (0.11) | **1.00** (0.14) | **0.28** (0.17) |
+| 3 | **0.25** (0.15) | **0.57** (0.12) | **0.22** (0.10) | -0.18 (0.25) |
+| 4 | 0.13 (0.18) | **0.33** (0.13) | **0.32** (0.14) | -0.06 (0.17) |
+| 5 | 0.10 (0.15) | **0.33** (0.14) | 0.06 (0.12) | **0.19** (0.18) |
+| 6 | -0.01 (0.18) | **0.18** (0.11) | -0.05 (0.12) | 0.15 (0.17) |
+| 7 | 0.14 (0.20) | **0.24** (0.13) | -0.01 (0.16) | **0.29** (0.18) |
+| 8 | 0.11 (0.16) | **0.21** (0.10) | 0.03 (0.13) | **0.23** (0.19) |
+| 9 | -0.10 (0.17) | 0.10 (0.11) | -0.03 (0.12) | 0.09 (0.19) |
+| 10 | 0.10 (0.15) | **0.27** (0.11) | -0.08 (0.09) | **0.42** (0.22) |
+| 11 | 0.07 (0.16) | **0.18** (0.12) | -0.03 (0.10) | **0.25** (0.24) |
+| 12 | 0.04 (0.19) | 0.06 (0.14) | 0.02 (0.12) | -0.15 (0.21) |
+
 ![every game](s111_full_full2_real_games.png)
 
 ## Raw examples
