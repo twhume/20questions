@@ -31,7 +31,16 @@ def dashes(text):
 
 src = dashes(src)
 title = re.match(r"# (.+)\n", src).group(1)
-author = re.search(r"^\*\*\[?(.+?)\]?\*\*$", src, re.M).group(1)
+title = title.replace("<br>", "\\\n  ")  # a <br> in the title is a line break in the PDF's title too
+author = re.search(r"^\*\*\[?(.+?)\]?\*\*(?:\[\^contact\])?$", src, re.M).group(1)
+# An optional affiliation line under the author line goes under the name in the title block.
+affiliation = re.search(r"^\*\*.+\n\n(.+)\n\n## Abstract", src, re.M)
+# Optional contact details, written as the Markdown footnote [^contact], become a footnote to the name on page 1.
+contact = re.search(r"^\[\^contact\]: (.+)\n", src, re.M)
+if contact:
+    src = src.replace(contact[0], "").replace("[^contact]", "")
+    note = re.sub(r"\[([^\]]+)\]\(([^)]+)\)", r"\\href{\2}{\1}", contact[1])
+    author += f"`\\thanks{{{note}}}`{{=latex}}"
 found = re.search(r"\n## Abstract\n(.+?)(?=\n## )", src, re.S)
 abstract, body = found.group(1).strip(), src[found.end():]
 
@@ -71,11 +80,12 @@ def widths(m):
 body = re.sub(r"(?:^\|.*\n)+", widths, body, flags=re.M)
 
 
-# The reference list: hanging paragraphs, not bullets.
+# The reference list: hanging paragraphs, not bullets, in slightly smaller type.
 head, refs, tail = re.split(r"(?<=\n## References\n)(.+?)(?=\n## )", body, maxsplit=1, flags=re.S)
-body = head + re.sub(r"^- ", r"`\\hangindent=1.5em\\hangafter=1\\noindent{}`{=latex}", refs, flags=re.M).replace("\n`", "\n\n`") + tail
+SMALL, NORMAL = "\n```{=latex}\n\\begingroup\\small\n```\n", "\n\n```{=latex}\n\\par\\endgroup\n```\n"
+body = head + SMALL + re.sub(r"^- ", r"`\\hangindent=1.5em\\hangafter=1\\noindent{}`{=latex}", refs, flags=re.M).replace("\n`", "\n\n`") + NORMAL + tail
 
-front = "---\n" + f'title: "{title}"\nauthor: "{author}"\ndate: "{DATE}"\nabstract: |\n' \
+front = "---\n" + f'title: |\n  {title}\nauthor: |\n  {author}' + (f"\\\n  {affiliation.group(1)}" if affiliation else "") + f'\ndate: "{DATE}"\nabstract: |\n' \
         + "\n".join("  " + line for line in abstract.split("\n")) + "\n---\n"
 (HERE / "paper_for_pandoc.md").write_text(front + body)
 
@@ -93,7 +103,7 @@ def floating(m):
     otherwise at the top of the next page with the text running on. A caption line written above the table
     ("**Table D1. ...**") goes inside the float, so the two stay together. A table that is the last thing in its
     section is set exactly where it is written ([H]) so that it cannot land inside the next section."""
-    if m["rows"].count("\\\\\n") > ONE_PAGE:
+    if m["rows"].count("\\\\\n") > ONE_PAGE or any(s in m["head"] for s in MAY_SPLIT):
         return m[0]
     last = re.match(r"\s*\\(?:sub)*section\{", m.string[m.end():])  # nothing follows it before the next heading
     where = "H" if last else "!htbp"
@@ -103,6 +113,7 @@ def floating(m):
 
 
 ONE_PAGE = 30  # rows: a longer table could not fit one page, and stays a longtable
+MAY_SPLIT = ("The questioner", "Way of playing")  # the 20-turn game in Appendix A: held whole it left the foot of a page blank, so it may break between rows
 tex = (HERE / "paper.tex").read_text()
 tex, tables = re.subn(r"(?P<cap>\\textbf\{Table (?:[^\n]+\n)+\n)?\{\\def\\LTcaptype\{none\}[^\n]*\n\\begin\{longtable\}\[\]\{(?P<cols>.*?)\}\n"
                       r"\\toprule\\noalign\{\}\n(?P<head>.*?)\\midrule\\noalign\{\}\n\\endhead\n\\bottomrule\\noalign\{\}\n\\endlastfoot\n"

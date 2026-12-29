@@ -2,14 +2,14 @@
 
 Two language models play 20 Questions about animals. One asks; the other, Gemma 3 (27B, then 12B), says it has thought of an animal and answers yes or no. We look at whether the answerer behaves as if it holds one animal, and at what a published tool for reading its internal state (the Jacobian lens, or J-lens) shows as the game goes on.
 
-- **The paper:** *Gemma 3 models say they've picked an animal in 20 Questions, but don't commit to one*: [doc/paper.pdf](doc/paper.pdf), built from [doc/paper.md](doc/paper.md) by `python3 doc/latex/build.py`
+- **The paper:** *Gemma 3 models playing 20 Questions should pick an answer early, but don't*: [doc/paper.pdf](doc/paper.pdf), built from [doc/paper.md](doc/paper.md) by `python3 doc/latex/build.py`
 - **The conclusions, in the author's words, as they were reached:** [FINDINGS.md](FINDINGS.md)
 
 ## What we found
 
 From the paper's abstract:
 
-> Consistent with Shanahan et al., we find strong behavioral evidence that the models do not commit to an initial choice (after 15 turns, 62% of ongoing 27B games and 69% of 12B games accepted guesses of two or more animals). Internal-state readouts via the Jacobian lens are consistent with a narrowing set of candidate answers - though less distinctly on the 12B model, which showed the pattern at least as strongly when merely reading the game as a transcript. The readouts were observational only: attempts to intervene on the 27B model's internal state found no compact representation that both read and steered an answer in the same layers - the best vectors steered answers when added in early layers, but read the animal only in later ones (see [Appendix D](doc/paper.md#appendix-d)).
+> Consistent with Shanahan et al., we find strong behavioral evidence that the models do not commit to an initial choice (e.g. after 15 turns, 62% of ongoing 27B games and 69% of 12B games accepted guesses of two or more animals). Internal-state readouts via the Jacobian lens are consistent with a narrowing set of candidate answers - though less distinctly so on the 12B model, which showed a similar pattern when merely reading a game as a transcript. These readouts were observational only, and attempts to intervene on the 27B model's internal state found no compact representation that both read and steered an answer in the same layers - the best vectors steered answers when added in early layers, but read the answer only in later layers.
 
 The limits are in section 4.7 of the paper. The main ones: two models from one family; the internal readings are observations, and our attempts to show them causal on the 27B did not succeed (the paper's Appendix D); the check of the J-lens itself failed on the 12B, and the simpler measure the results use did not pass that check on either model; and several analyses were chosen after seeing earlier results.
 
